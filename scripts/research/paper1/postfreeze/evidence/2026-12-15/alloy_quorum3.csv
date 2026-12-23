@@ -1,0 +1,4 @@
+witness,property,predicate,expected,observed,verdict,log
+WA04,P3,commit alcanzable,SAT,SAT,MATCH,alloy-q3-logs/alloy-exec.log
+WA06,P5,commit con al menos tres votos,SAT,SAT,MATCH,alloy-q3-logs/alloy-exec.log
+WA14,P5,commit con menos de tres votos,UNSAT,UNSAT,MATCH,alloy-q3-logs/alloy-exec.log

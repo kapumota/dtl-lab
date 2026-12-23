@@ -1,0 +1,138 @@
+\section{Study Design}
+\label{sec:methodology}
+
+The study has two stages with separate evidence. The first is the frozen
+campaign, whose design was fixed before execution. The second is the audit, which
+was designed after the results were known. We call everything in the second stage
+\emph{post-freeze} and never add it to the counts of the first.
+
+\subsection{Frozen campaign}
+\label{subsec:frozen-protocol}
+
+The campaign, \texttt{paper1-q3-v1}, asked four questions.
+
+\begin{description}
+\item[\textbf{RQ1.}] Do the valid TLA+ and Alloy models satisfy the seven
+properties within the declared bounds?
+\item[\textbf{RQ2.}] Do the properties reject predefined mutants of the models
+that each disable one protocol control?
+\item[\textbf{RQ3.}] Are projected Java traces accepted by V1, and deliberately
+altered abstract traces rejected at the expected step?
+\item[\textbf{RQ4.}] How does verification cost change with the bounds and the
+enabled faults?
+\end{description}
+
+The corresponding hypotheses were that valid models show no violation (H1), that
+each mutant violates its designated target (H2), that traces are classified as
+expected (H3), and that cost grows nonlinearly (H4).
+
+Table~\ref{tab:family-constants} lists the fourteen configuration families.
+They contain 1,272 tasks, of which 112 are warm-ups and 1,160 are measured. Model
+checking used ten measured repetitions after two warm-ups. Repetitions describe
+variation in time and memory and are not independent verdicts: the 420 measured
+runs of RQ1 answer 42 distinct questions. RQ2 used five defect classes, each written
+once for TLA+ and once for Alloy (Table~\ref{tab:mutants}). RQ3
+used ten valid scenarios and ten altered traces under thirty fixed seeds. The
+altered traces are edits of projected traces and not Java defects.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{The fourteen families. $q$ is the quorum, $k$ the receipt copies, $D$
+the initially delayed copies and TO the timeout switch. Alloy rows list State,
+Receipt and Message scopes. Tasks include warm-ups.}
+\label{tab:family-constants}
+\begin{tabular}{@{}lccccccrp{0.21\linewidth}@{}}
+\toprule
+Family & $|S|$ & $|T|$ & $|V|$ & $q$ & $k$ & $D$; TO & Tasks & Checked \\
+\midrule
+\texttt{RQ1R4-TLC-SMALL}  & 2 & 1 & 2 & 2 & 1 & $\emptyset$; no & 84 & P1 to P7 \\
+\texttt{RQ1R4-TLC-MEDIUM} & 3 & 2 & 3 & 2 & 2 & $\emptyset$; no & 84 & P1 to P7 \\
+\texttt{RQ1R4-TLC-LARGE}  & 4 & 3 & 4 & 3 & 2 & $\emptyset$; no & 84 & P1 to P7 \\
+\texttt{RQ1R4-ALLOY-SMALL}  & 2 & 1 & 2 & 2 & \multicolumn{2}{c}{6, 2, 10} & 84 & P1 to P7 \\
+\texttt{RQ1R4-ALLOY-MEDIUM} & 3 & 2 & 3 & 2 & \multicolumn{2}{c}{8, 4, 20} & 84 & P1 to P7 \\
+\texttt{RQ1R4-ALLOY-LARGE}  & 4 & 3 & 4 & 2 & \multicolumn{2}{c}{10, 6, 30} & 84 & P1 to P7 \\
+\texttt{RQ2-TLC-MUTANTS}   & 2 & 1 & 2 & 2 & 1--2 & per mutant & 60 & five mutants \\
+\texttt{RQ2-ALLOY-MUTANTS} & 3 & 2 & 3 & 2 & \multicolumn{2}{c}{8, 4, 20} & 60 & five mutants \\
+\texttt{RQ3-TLC-VALID}    & \multicolumn{6}{c}{from the recorded trace} & 300 & acceptance \\
+\texttt{RQ3-TLC-NEGATIVE} & \multicolumn{6}{c}{from the altered trace} & 300 & rejection step \\
+\texttt{RQ4-TLC-FAULT-NORMAL}  & 3 & 2 & 3 & 2 & 1 & $\emptyset$; no & 12 & cost of P1 \\
+\texttt{RQ4-TLC-FAULT-REPLAY}  & 3 & 2 & 3 & 2 & 2 & $\emptyset$; no & 12 & cost of P1 \\
+\texttt{RQ4-TLC-FAULT-TIMEOUT} & 3 & 2 & 3 & 2 & 2 & $\{1\}$; yes & 12 & cost of P4 \\
+\texttt{RQ4-TLC-FAULT-QUORUM}  & 3 & 2 & 3 & 3 & 2 & $\emptyset$; no & 12 & cost of P5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Defect classes of RQ2, as written in TLA+, and the target recorded in the
+catalogue. Alloy uses the same classes with its own encoding. Its recorded target for
+commit-after-abort is P7.}
+\label{tab:mutants}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.58\linewidth}l@{}}
+\toprule
+Mutant & Change to the model & Target \\
+\midrule
+no-replay & $\mathit{Consume}$ is allowed in any locked, prepared or committed state
+while $u_t<k$ & P1 \\
+credit-before-receipt & New action that credits and prepares a locked transfer
+without consuming a receipt & P2 \\
+commit-after-abort & New action from $\mathsf{Aborted}$ to $\mathsf{Committed}$ that
+leaves $d_t$, votes and flags unchanged & P3 \\
+timeout-without-release & $\mathit{Timeout}$ leaves $f_t$ unchanged & P4 \\
+quorum-bypass & $\mathit{Commit}$ requires $|v_t|<q$ instead of $|v_t|\geq q$ & P5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Execution.}
+The campaign ran serially on a dedicated native Linux host with TLC~1.7.4,
+Alloy~6.2.0 with SAT4J, Java~17 and Python~3.12. Each run was limited to 1,800
+seconds, 12,288~MiB and one TLC worker. Timeouts are reported as censored
+observations: they are neither violations nor successes, and no completion time
+is imputed. Instrumentation failures could be repeated, unfavorable results could
+not. We report medians and ratios within each tool. TLC and Alloy have different
+semantics and units of search, so we do not compare their absolute costs.
+
+\subsection{Audit}
+\label{subsec:evidence-audit-method}
+
+The audit asks three questions.
+
+\begin{description}
+\item[\textbf{A1.}] For each passed check, which property, state and input
+produced the verdict, and do they match the claim?
+\item[\textbf{A2.}] Can the V2.2 model represent the Java histories that undo a
+debit, and which properties would notice the change that admits them?
+\item[\textbf{A3.}] How often do public TLA+ specifications declare a property
+able to detect an analogous change?
+\end{description}
+
+For A1 we proceeded in four steps.
+
+\begin{enumerate}
+\item \emph{List the claims} that the campaign's results are or could be cited for,
+including those that a reader would infer from a property name.
+\item \emph{Trace each claim to its evidence.} For every family we compared the
+frozen plan, the executor, the configuration files passed to the tool, and the
+result records. We noted the type of evidence: a finite model check, a Java
+execution, an altered abstract trace, or a regenerated analysis.
+\item \emph{Test the link.} Where the records did not settle which property, state
+or input produced a verdict, we ran a new check whose outcome could contradict our
+reading.
+\item \emph{Assign a status.} A claim is supported when the evidence is of the same
+type as the claim and the case it describes was exercised, partial when only some of
+its cases were, not supported when the evidence leaves it open, and contradicted when
+a check refutes it. Timeouts, vacuous checks and missing records never count as
+support.
+\end{enumerate}
+
+A2 and A3 are described with their results.
+
+The audit is retrospective and was carried out by the author of the system. It
+has the form of a single case study~\citep{runeson2009casestudy} with explicit
+checks, so that a reader can repeat each step without accepting our
+interpretation. All model-checking runs of A1 and A2 used TLC~1.7.4.

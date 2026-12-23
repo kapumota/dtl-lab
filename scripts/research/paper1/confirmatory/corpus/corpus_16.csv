@@ -1,0 +1,17 @@
+repositorio,commit,fuente,modulos_tla,config_tlc,licencia,decision,motivo
+afonsonf/ceph-consensus-spec,9000a6dea1e14b6ef48550e97bdfa0beb6ec2741,búsqueda,11,10,MIT,Elegible,Consenso de Ceph
+brauner/linux-formal,0b528ea149514e23391a3e71ed11d4853d3c7158,búsqueda,344,1303,MPL-2.0,Elegible,"Núcleo de Linux, VFS"
+cockroachdb/cockroach,11147ab57483aac4cbd8bf18193ff0492f409db6,lista inicial,2,2,CSL,Elegible,CockroachDB
+etcd-io/raft,2acdff9d79e3242acdf7ed1e9a556e1f7f5024e8,lista inicial,3,3,Apache-2.0,Elegible,Raft de etcd
+hao-ai-lab/veriserve,8345c9c9da1e45b4988599e488c8566130a2fc19,búsqueda,237,3,MIT,Elegible,Servidor de modelos de lenguaje
+mitchellh/tlaplus-radix-tree,de8be53bca433343c30671886d9b6ca47ebda6ec,búsqueda,12,3,MIT,Elegible,Biblioteca go-immutable-radix
+mongodb/mongo,eabf4d13c003f435911b95fb1850b9815c09e8fd,lista inicial,22,10,SSPL,Elegible,Replicación y fragmentación de MongoDB
+openlakestream/leaderless-log-protocol,df7a398718dc3b6f726514ba4b99b0e5ae6aa521,búsqueda,2,4,Apache-2.0,Elegible,Registro sin líder usado en Ursa
+pingcap/tla-plus,89c2a393da2e677561ee71dd1694e5f3cf3fe8b7,ambas,26,24,Apache-2.0,Elegible,TiDB y TiKV
+tezedge/tezedge-specification,bd4538407bd54b137a436e71cbb491b3b7f2e03e,búsqueda,116,17,MIT,Elegible,Nodo TezEdge
+Vanlightly/bookkeeper-tlaplus,fe199dc717b5723f5308aca74eda6ab3b03917e5,ambas,13,4,MIT,Elegible,Apache BookKeeper
+Vanlightly/kafka-tlaplus,3950008779f5fcc2b35669de2507238422cfeed0,búsqueda,17,35,MIT,Elegible,Algoritmos de Kafka
+Vanlightly/raft-tlaplus,69ad9d6092f1ff32536726e4dd945e306bc1b73d,ambas,10,9,MIT,Elegible,"Raft y variantes, incluido KRaft"
+Vanlightly/s3-wal-collection,35fdc537af4d226f43b4574cded1764375f264ac,búsqueda,25,15,MIT,Elegible,Registros WAL sobre almacenamiento de objetos
+Vanlightly/table-formats-tlaplus,6ba20c1291b6868bb3145c9ba7ce33340eea9128,ambas,6,2,MIT,Elegible,Apache Hudi y Delta Lake
+DistCompiler/pgo,401674a6901d6d306ce4ca22566880e876f2708f,búsqueda,120,22,Apache-2.0,Elegible,"Es una herramienta, pero incluye sistemas generados con ella"

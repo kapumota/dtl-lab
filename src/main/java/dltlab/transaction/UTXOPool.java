@@ -47,7 +47,7 @@ public class UTXOPool {
     public long totalValue() {
         long total = 0L;
         for (Transaction.Output output : pool.values()) {
-            total += output.getValue();
+            total = Math.addExact(total, output.getValue());
         }
         return total;
     }

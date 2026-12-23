@@ -21,8 +21,8 @@ public record EclipseAttackResult(
         sb.append("Nodos aislados: ").append(isolatedNodes).append('\n');
         sb.append("Bloques ocultos: ").append(hiddenBlocks).append('\n');
         sb.append("Transacciones censuradas: ").append(censoredTransactions).append('\n');
-        sb.append(String.format("Latencia promedio estimada: %.2f ms%n", averageLatencyMs));
-        sb.append(String.format("Probabilidad de particion: %.2f%%%n", partitionProbability * 100.0));
+        sb.append(String.format(java.util.Locale.ROOT, "Latencia promedio estimada: %.2f ms%n", averageLatencyMs));
+        sb.append(String.format(java.util.Locale.ROOT, "Probabilidad de particion: %.2f%%%n", partitionProbability * 100.0));
         return sb.toString();
     }
 }

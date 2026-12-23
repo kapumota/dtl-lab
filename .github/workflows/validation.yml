@@ -23,6 +23,8 @@ jobs:
           cache: maven
 
       - name: Ejecutar validacion reproducible
+        env:
+          DLT_REQUIRE_MAVEN: "1"
         run: bash scripts/validate.sh
 
       - name: Publicar reportes generados

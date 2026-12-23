@@ -1,0 +1,87 @@
+especificacion,configuracion,grupo,propiedades,reinicio_ya_existia,detecta_ilimitado,detecta_unico
+Chameneos,Chameneos.cfg,invariantes,,no,0,0
+CigaretteSmokers,CigaretteSmokers.cfg,invariantes,,yes,0,0
+DiningPhilosophers,DiningPhilosophers.cfg,vivacidad,NoLivelock NoStarvation,yes,1,0
+DiningPhilosophers,DiningPhilosophersPCal.cfg,vivacidad,NobodyStarves,no,1,0
+DiningPhilosophers,DiningPhilosophers_anim.cfg,nada,,yes,0,0
+Disruptor,MCDisruptor_MPMC.cfg,invariantes,,no,0,0
+Disruptor,MCDisruptor_MPMC_liveliness.cfg,vivacidad,Liveliness,no,1,0
+Disruptor,MCDisruptor_SPMC.cfg,vivacidad,Liveliness,no,1,0
+FlashProtocol,MCFlashWithMutex.cfg,invariantes,,yes,0,0
+FlashProtocol,MCFlashWithMutexLive.cfg,vivacidad,ReqProgress DirProgress UniProgress InvProgress RpProgress WbProgress ShWbProgress NakcProgress,yes,0,0
+GermanProtocol,MCGermanCMPWithMutex.cfg,invariantes,,yes,0,0
+GermanProtocol,MCGermanControl.cfg,accion_refinamiento,Refinement,no,1,1
+GermanProtocol,MCGermanData.cfg,accion_refinamiento,Refinement,no,1,1
+LearnProofs,MCFindHighest.cfg,invariantes,,no,0,0
+LeastCircularSubstring,MCLeastCircularSubstringSmall.cfg,invariantes,,no,0,0
+Moving_Cat_Puzzle,CatEvenBoxes.cfg,vivacidad,Victory,no,1,0
+Moving_Cat_Puzzle,CatOddBoxes.cfg,vivacidad,Victory,no,1,0
+MultiCarElevator,ElevatorLivenessMedium.cfg,vivacidad,TemporalInvariant,yes,1,1
+MultiCarElevator,ElevatorSafetySmall.cfg,invariantes,,yes,0,0
+MultiPaxos-SMR,MultiPaxos_MC_small.cfg,invariantes,,no,0,0
+NanoBlockchain,MCNanoMedium.cfg,invariantes,,no,0,0
+NanoBlockchain,MCNanoSmall.cfg,invariantes,,no,0,0
+Prisoners,Prisoners.cfg,vivacidad,Safety Liveness,no,1,0
+Prisoners_Single_Switch,Prisoner.cfg,vivacidad,Terminating,no,1,0
+Prisoners_Single_Switch,PrisonerLightUnknown.cfg,vivacidad,Terminating,no,1,0
+Prisoners_Single_Switch,PrisonerSolo.cfg,vivacidad,Terminating,no,0,0
+Prisoners_Single_Switch,PrisonerSoloLightUnknown.cfg,vivacidad,Terminating,no,0,0
+ReadersWriters,MC.cfg,vivacidad,Liveness,yes,1,0
+SDP_Verification,MC.cfg,vivacidad,SPA_AvailableProperty SPA_AntiDosProperty UserAccessAvailProperty SvrHidenProperty FwRuleConsistentProperty FwCorrectProperty,no,1,0
+SimplifiedFastPaxos,FastPaxos.cfg,accion_refinamiento,PaxosConsistency,no,1,1
+SimplifiedFastPaxos,Paxos.cfg,accion_refinamiento,PaxosConsistency,no,1,1
+SingleLaneBridge,MC.cfg,vivacidad,CarsInBridgeExitBridge CarsEnterBridge,yes,1,0
+SlushProtocol,SlushSmall.cfg,invariantes,,no,0,0
+SpanningTree,SpanTree.cfg,vivacidad,Liveness Safety,no,1,0
+SpanningTree,SpanTreeTest4Nodes.cfg,vivacidad,Liveness Safety,no,1,0
+SpecificationRefinement,abstract.cfg,nada,,no,0,0
+SpecificationRefinement,good.cfg,accion_refinamiento,Refinement RefinesBad,no,1,1
+SpecifyingSystems,MCInnerSequential.cfg,vivacidad,AlwaysResponds,yes,0,0
+SpecifyingSystems,AsynchInterface.cfg,invariantes,,yes,0,0
+SpecifyingSystems,Channel.cfg,invariantes,,yes,0,0
+SpecifyingSystems,MCInternalMemory.cfg,invariantes,,yes,0,0
+SpecifyingSystems,MCWriteThroughCache.cfg,accion_refinamiento,LM_Inner_ISpec,yes,1,1
+SpecifyingSystems,MCInnerFIFO.cfg,invariantes,,yes,0,0
+SpecifyingSystems,HourClock.cfg,invariantes,,no,0,0
+SpecifyingSystems,HourClock2.cfg,accion_refinamiento,HC2,no,1,1
+SpecifyingSystems,LiveHourClock.cfg,vivacidad,AlwaysTick AllTimes TypeInvariance,no,1,0
+SpecifyingSystems,MCLiveInternalMemory.cfg,vivacidad,LivenessProperty Liveness,yes,0,0
+SpecifyingSystems,MCLiveWriteThroughCache.cfg,accion_refinamiento,LM_Inner_LISpec LM_Inner_Liveness,yes,1,1
+SpecifyingSystems,ABCorrectness.cfg,invariantes,,yes,0,0
+SpecifyingSystems,MCAlternatingBit.cfg,accion_refinamiento,ABCSpec SentLeadsToRcvd,yes,1,1
+StaleViewShrink,StaleShrink.cfg,invariantes,,no,0,0
+StaleViewShrink,StaleShrinkV6Wait2x.cfg,invariantes,,no,0,0
+TeachingConcurrency,Simple.cfg,invariantes,,no,0,0
+TeachingConcurrency,SimpleRegular.cfg,invariantes,,no,0,0
+acp,ACP_NB_TLC.cfg,accion_refinamiento,AC1 AC2 AC3_1 AC4_alt AC3_2 AC5,no,1,1
+acp,ACP_SB_TLC.cfg,nada,,no,0,0
+allocator,AllocatorImplementation.cfg,accion_refinamiento,SchedAllocator,yes,1,1
+allocator,AllocatorRefinement.cfg,accion_refinamiento,SimpleAllocator,yes,1,1
+allocator,SchedulingAllocator.cfg,vivacidad,ClientsWillReturn InfOftenSatisfied ClientsWillObtain,yes,1,1
+allocator,SimpleAllocator.cfg,vivacidad,ClientsWillReturn ClientsWillObtain InfOftenSatisfied,yes,1,1
+barriers,Barrier.cfg,accion_refinamiento,BarrierProperty,yes,1,1
+btree,MCbtree.cfg,invariantes,,no,0,0
+btree,kvstore.cfg,invariantes,,no,0,0
+byihive,VoucherCancel.cfg,invariantes,,no,0,0
+byihive,VoucherIssue.cfg,accion_refinamiento,VSpec,no,1,1
+byihive,VoucherLifeCycle.cfg,invariantes,,no,0,0
+byihive,VoucherRedeem.cfg,invariantes,,no,0,0
+byihive,VoucherTransfer.cfg,invariantes,,no,0,0
+dag-consensus,TLCSailfish1.cfg,invariantes,,no,0,0
+echo,MCEcho.cfg,invariantes,,no,0,0
+ewd840,EWD840.cfg,accion_refinamiento,Liveness TDSpec,yes,1,1
+ewd840,SyncTerminationDetection.cfg,vivacidad,Quiescence Liveness,no,1,1
+ewd998,AsyncTerminationDetection.cfg,vivacidad,Quiescence Live,yes,1,1
+ewd998,EWD998ChanID.cfg,accion_refinamiento,EWD998ChanSpec EWD998Live,no,1,1
+glowingRaccoon,clean.cfg,accion_refinamiento,preservationProperty,no,0,0
+glowingRaccoon,product.cfg,accion_refinamiento,stagesSpec primerDepleted,no,1,1
+glowingRaccoon,stages.cfg,accion_refinamiento,cleanSpec primerDepleted,no,1,1
+lamport_mutex,MCLamportMutex.cfg,invariantes,,no,0,0
+locks_auxiliary_vars,Lock.cfg,invariantes,,yes,0,0
+locks_auxiliary_vars,Peterson.cfg,accion_refinamiento,LSpec,yes,1,1
+nbacc_ray97,nbacc_ray97.cfg,invariantes,,no,0,0
+nbacg_guer01,nbacg_guer01.cfg,vivacidad,AgrrLtl AbortValidityLtl CommitValidityLtl TerminationLtl,no,1,1
+tcp,MCtcp.cfg,vivacidad,Prop,yes,1,0
+transaction_commit,2PCwithBTM.cfg,invariantes,,no,0,0
+transaction_commit,TCommit.cfg,invariantes,,no,0,0
+transaction_commit,TwoPhase.cfg,invariantes,,no,0,0

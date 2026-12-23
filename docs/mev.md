@@ -48,4 +48,4 @@ reports/mev_metrics.csv
 
 #### Limitacion intencional
 
-Esta fase no modela AMMs, slippage real, pools de liquidez ni smart contracts. Es una capa pedagogica inicial para entender por que el orden de transacciones es un problema de seguridad/economia en DLT.
+Los escenarios de este documento son abstractos. El valor extraible se declara en el escenario. El MEV calculado a partir de un AMM, con slippage y reservas, esta en `fase-2-defi-amm-mev.md`. El proyecto no ejecuta smart contracts.

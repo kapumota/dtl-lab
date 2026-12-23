@@ -40,6 +40,8 @@ orphan rate
 umbral aproximado de rentabilidad
 ```
 
+El simulador sigue la maquina de estados de Eyal y Sirer (2014). La ventaja de red corresponde a gamma. `AuditRegressionTest` compara el ingreso relativo con la formula cerrada.
+
 La simulacion permite observar que la seguridad economica no depende solo de que el atacante tenga menos de 50 por ciento de hashrate. Una estrategia de publicacion puede cambiar el revenue relativo observado.
 
 #### 3.2 Eclipse attack
@@ -104,7 +106,7 @@ Tambien se puede ejecutar desde el CLI:
 
 ```bash
 mkdir -p build/classes
-javac -d build/classes $(find src/main/java -name "*.java")
+javac -encoding UTF-8 -d build/classes $(find src/main/java -name "*.java")
 java -cp build/classes dltlab.app.DltLabCLI demo adversarial
 ```
 

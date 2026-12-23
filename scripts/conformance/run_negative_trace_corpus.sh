@@ -26,7 +26,7 @@ fi
 
 mkdir -p "$ROOT_DIR/build/classes" "$OUTPUT_DIR"
 
-javac -d "$ROOT_DIR/build/classes" \
+javac -encoding UTF-8 -d "$ROOT_DIR/build/classes" \
   $(find "$ROOT_DIR/src/main/java" -name "*.java")
 
 java -cp "$ROOT_DIR/build/classes" \

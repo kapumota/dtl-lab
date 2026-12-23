@@ -11,6 +11,58 @@
 ![formal](https://img.shields.io/badge/formal-TLA%2B%20%2B%20Alloy-blue)
 ![demo](https://img.shields.io/badge/demo-CLI%20simulator-blue)
 
+#### Paper 1: guide for reviewers
+
+The article studies one component of this repository, the cross-shard commit protocol. The other modules (mempool, MEV, DeFi, mining, network) are teaching material and are not evidence for the article.
+
+| What you need | Where it is |
+|---|---|
+| Manuscript source | [`manuscript/paper1/sqj/`](manuscript/paper1/sqj/) |
+| Protocol implementation | [`AtomicCommitProtocol.java`](src/main/java/dltlab/sharding/protocol/AtomicCommitProtocol.java), [`ShardManager.java`](src/main/java/dltlab/sharding/ShardManager.java) |
+| V1 formal models | [`CrossShardCommit.tla`](specs/tla/CrossShardCommit.tla), [`CrossShardCommit.als`](specs/alloy/CrossShardCommit.als) |
+| V2.2 formal model | [`specs/tla/research/paper1_v2_2/`](specs/tla/research/paper1_v2_2/) |
+| The 14 configuration families | [`configurations.csv`](experiments/paper1/configurations.csv), [`cases.json`](experiments/paper1/cases.json), [`execution-profiles.json`](experiments/paper1/execution-profiles.json) |
+| Raw results of the 1,272 tasks | [Zenodo, 10.5281/zenodo.24516596](https://doi.org/10.5281/zenodo.24516596) |
+| Analyses made after the campaign | [`scripts/research/paper1/postfreeze/`](scripts/research/paper1/postfreeze/) |
+| Exploratory probe on public TLA+ specifications | [`reset_probe/`](scripts/research/paper1/exploratory/reset_probe/) |
+| Package with only the Paper 1 files | [`build_replication_package.sh`](scripts/research/paper1/build_replication_package.sh) |
+| Known errata and audit | [`AUDITORIA_2026-12-15.md`](docs/research/paper1/AUDITORIA_2026-12-15.md) (in Spanish) |
+
+Requirements are Linux, JDK 17, Python 3.11 or later, GNU make, GNU time, curl and git. If GNU time is not `/usr/bin/time`, set `DLT_TIME_COMMAND` to its absolute path. The commands below take a few minutes and do not repeat the 1,272-task campaign.
+
+```bash
+git clone https://github.com/kapumota/dtl-lab.git && cd dtl-lab
+bash scripts/research/paper1/postfreeze/install_tools.sh   # TLC and Alloy, checked by SHA-256
+make test              # Java tests and structural checks
+make formal-research   # 6 valid TLC configurations, 1 valid Alloy model, 10 mutants
+make conformance-research   # 10 valid and 10 corrupted traces replayed in TLC
+make paper1-all RUN_OUT="$PWD/../paper1-postfreeze"   # witnesses, mutant matrix, rollback extension
+```
+
+`RUN_OUT` must be a new directory. The post-freeze checks also run in a container:
+
+```bash
+docker build -f scripts/research/paper1/postfreeze/Dockerfile.experimental -t dtl-paper1 .
+docker run --rm -v "$PWD/../paper1-container-output:/output" dtl-paper1 make paper1-all RUN_OUT=/output/run-01
+```
+
+To build the manuscript with the official Springer Nature template (needs LaTeX, `latexmk` and `pdfinfo`):
+
+```bash
+bash scripts/research/paper1/postfreeze/build_manuscript.sh "$PWD/../paper1-pdf" draft
+```
+
+The article reports one run per symmetry profile. To repeat the larger one ten times (about 3.5 hours at the recorded speed) and summarize only complete runs:
+
+```bash
+bash specs/tla/postfreeze/run_large_symmetry.sh \
+  "$PWD/.formal-tools/tla/1.7.4/tla2tools.jar" "$PWD/../paper1-symmetry-10" \
+  "$PWD/specs/tla/postfreeze/large_symmetry.cfg" 10
+python3 scripts/research/paper1/postfreeze/summarize_symmetry.py "$PWD/../paper1-symmetry-10"
+```
+
+#### Descripción general
+
 **DLT-Lab** es un laboratorio en Java para estudiar blockchains tipo **Bitcoin**, **ledgers distribuidos**, **mempool strategy**, **MEV**, **DeFi**, **sharding**, **consenso**, **resiliencia adversarial de red**, **seguridad de DLT** y **verificación formal**.
 
 El proyecto está diseñado como un **simulador modular**, no como una criptomoneda de producción. Su objetivo es mostrar de forma ejecutable cómo interactúan los componentes principales de una infraestructura blockchain moderna: validación de transacciones, construcción de bloques, estrategias de mempool, ordenamiento económico de transacciones, mercados AMM simulados, consenso distribuido, ataques de red, sharding, invariantes runtime y especificaciones formales.
@@ -157,6 +209,7 @@ DLT-Lab integra actualmente:
 * Sharding con recibos cross-shard, quorum, timeout y protección contra replay.
 * Seguridad runtime con ataques e invariantes ejecutables.
 * Especificaciones TLA+ y Alloy multisesión para commit cross-shard.
+* Trazas JSONL deterministas y conformidad Java a TLA+ mediante replay en TLC.
 * Reportes CSV, TXT, DOT y visualizaciones ASCII.
 
 #### Arquitectura general del sistema
@@ -365,11 +418,15 @@ specs/alloy/
 
 Las invariantes principales son:
 
-* `NoDoubleMint`: el destino no puede crear valor sin recibo válido.
-* `NoValueLoss`: si el origen debitó fondos, el destino confirma o el origen libera.
 * `NoReceiptReplay`: un recibo no puede consumirse más de una vez.
-* `AtomicCommit`: una transferencia no puede quedar simultáneamente abortada y confirmada.
-* `TimeoutReleasesFunds`: toda sesión vencida libera el UTXO bloqueado del origen.
+* `DestinationCreditRequiresValidReceipt`: no hay crédito en destino sin un recibo consumido por el shard correcto.
+* `DecisionConsistency`: una transferencia confirmada no tiene los fondos liberados.
+* `EventuallyReleasedAfterTimeout`: todo estado abortado ya liberó los fondos. Es una invariante de estado, no una propiedad de vivacidad.
+* `QuorumRequired`: toda confirmación reúne el quorum de votos.
+* `NoValueLossAtTermination`: al terminar, el valor fue acreditado o liberado.
+* `TerminalStateIrreversibility`: la primera decisión terminal no cambia.
+
+El modelo V2.2, en `specs/tla/research/paper1_v2_2/`, separa el estado del origen, del destino y la decisión del coordinador.
 
 Esta fase no reemplaza las pruebas runtime. Las complementa con una especificación formal que permite razonar sobre estados e interleavings del protocolo cross-shard.
 
@@ -429,6 +486,7 @@ v1.0.0-fase-4-verificacion-formal-cross-shard
 src/main/java/dltlab/
   app/             CLI y demo principal
   blockchain/      Bloques, cadena y forks
+  conformance/     Abstraccion Java a TLA+, replay en TLC y corpus negativo
   consensus/       Trust graph, nodos, reputacion y simulador de consenso
   crypto/          Hashing, firmas y llaves
   defi/            AMM constante, swaps, slippage y arbitraje
@@ -440,17 +498,27 @@ src/main/java/dltlab/
   pow/             Selfish mining, hashrate y metricas de recompensa
   security/        Ataques, property-based suite, security score y CSV de seguridad
   sharding/        Shards, validadores, commit atomico, recibos y transacciones cross-shard
+  simulation/      Escenarios deterministas con fallos de red
+  trace/           Registro y exportacion JSONL de trazas
   transaction/     Transacciones, UTXO y validador
   verification/    Invariantes ejecutables
   visualization/   Visualizaciones ASCII y DOT
   wallet/          Wallets para firmar transacciones
 
 src/test/java/dltlab/
-  TestRunner.java  Pruebas sin dependencias externas
+  TestRunner.java           Pruebas generales sin dependencias externas
+  AuditRegressionTest.java  Regresiones de la auditoria de diciembre de 2026
+  sharding/ conformance/    Pruebas del protocolo, de la abstraccion y del modelo V2.2
 
 specs/
-  tla/             Especificacion TLA+ del commit cross-shard
-  alloy/           Modelo Alloy del commit cross-shard
+  tla/             Especificaciones TLA+ V1 y V2.2, configuraciones y mutantes
+  alloy/           Modelo Alloy, alcances y mutantes
+  trace/           Esquema JSON de las trazas
+
+experiments/paper1/    Protocolo congelado de las 1272 tareas
+manuscript/paper1/sqj/ Manuscrito vigente
+scripts/               Pruebas, verificacion formal, conformidad y analisis
+docs/research/paper1/  Documentacion de investigacion
 ```
 
 #### Ejecutar localmente
@@ -477,7 +545,7 @@ También puedes compilar manualmente:
 
 ```bash
 mkdir -p build/classes
-javac -d build/classes $(find src/main/java -name "*.java")
+javac -encoding UTF-8 -d build/classes $(find src/main/java -name "*.java")
 java -cp build/classes dltlab.app.DltLabCLI demo full
 ```
 
@@ -584,23 +652,27 @@ Ultimas metricas por ronda:
 #### Ejemplo: red adversarial
 
 ```text
-Selfish mining
-Hashrate atacante: 0.35
-Bloques aceptados atacante: 41
-Bloques aceptados honestos: 59
-Orphan rate: 12.00%
-Revenue relativo atacante: 41.00%
+Selfish mining PoW
+Hashrate atacante: 35.00%
+Bloques aceptados del atacante: 1545
+Bloques aceptados honestos: 2242
+Bloques huerfanos: 1213
+Revenue relativo atacante: 40.80%
+Orphan rate: 24.26%
+Umbral teorico aproximado: 22.22%
 
-Eclipse attack
-Peers controlados: 8
+Eclipse attack P2P
+Peers controlados: 3
 Nodos aislados: 1
 Bloques ocultos: 3
-Transacciones censuradas: 5
+Transacciones censuradas: 9
 
-Consenso con reputacion
+Consenso ponderado por reputacion
 Evidencias de equivocacion: 1
-Eventos de slashing implicito: 1
+Eventos de slashing: 1
 ```
+
+El simulador de selfish mining sigue la máquina de estados de Eyal y Sirer. Con dos millones de bloques, el ingreso relativo difiere menos de 0.005 de la fórmula cerrada en veinte combinaciones de hashrate y ventaja de red.
 
 #### Ejemplo: sharding avanzado
 

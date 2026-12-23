@@ -1,0 +1,79 @@
+\section{Introduction}
+\label{sec:introduction}
+
+A verification campaign usually ends with a summary of passed checks: the model
+checker found no counterexample, every mutant was rejected, every recorded trace
+was accepted. A reader then takes this summary as support for claims about the
+system. The step from the summary to the claim is rarely examined. A check can
+pass because the situation it describes never occurs. A mutant can be rejected
+for a reason other than the recorded one. A test can pass because its input
+cannot tell the correct outcome from a wrong one. A property can hold because
+properties of its kind cannot see the behavior in question.
+
+This paper examines that step in one complete campaign. The subject is a
+cross-shard commit protocol implemented in DTL-Lab, a Java research simulator,
+together with TLA+ and Alloy models of the same protocol. The campaign was
+frozen before execution and comprises 1,272 tasks of bounded model checking,
+mutation of the formal models, replay of implementation traces, and cost
+measurement. None of its completed checks gave an unexpected result. We then
+audited it claim by claim and ran new checks wherever the records did not settle
+what a result supported.
+
+\paragraph{Thesis.}
+A campaign can pass every check and still leave its claims unsupported, and the
+gaps can be located with inexpensive checks of the evidence itself. We found
+four kinds of gap in this campaign, listed in Table~\ref{tab:gaps}. Each one was
+invisible in the aggregate results, and each one was found by a check that can
+be repeated.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Four gaps between a passed check and the claim it was taken to support.}
+\label{tab:gaps}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.40\linewidth}p{0.32\linewidth}@{}}
+\toprule
+Gap & Instance in the campaign & Check that exposed it \\
+\midrule
+Wrong property & One mutant was recorded against a property that was never
+checked. The acceptance rule also counted any tool failure as a detection
+(Section~\ref{subsec:rq2-audit}). & One property per run, with a named violation \\
+Unreached case & 20 vacuous checks, and 40 checks that never reached the abort
+branch (Section~\ref{subsec:witnesses}). & Reachability witness for each
+antecedent and branch \\
+Undiscriminating input & Two Java ownership defects passed the seven earlier
+tests (Section~\ref{subsec:java-g3-forensics}). & Input in which source owner
+and beneficiary differ \\
+Unobservable behavior & Java restores a debit that the model treats as final. No
+state invariant can tell the two apart
+(Section~\ref{subsec:rollback-extension}). & Restoring action added to the model,
+and a property over transitions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \emph{An audited campaign.} We trace the claims of a 1,272-task campaign to
+the state, input and property that each check used. We report every gap, the rerun
+that resolves it, and the claims that remain unsupported
+(Section~\ref{sec:audit}).
+\item \emph{An explained mismatch between an implementation and its model.} Three
+recorded Java histories undo a debit and are rejected by the later TLA+ model.
+One restoring action admits them and adds no reachable state. All state
+invariants therefore keep their verdicts, while a transition property fails
+(Section~\ref{subsec:rollback-extension}).
+\item \emph{A four-question check of evidence, with one question tried on
+specifications written by others.} In 86 public TLA+ configurations, 39 declare
+no property that could detect a return to the initial state. Where liveness
+properties are the main protection, 16 of 22 detections disappear when the return
+happens only once. This part is exploratory (Sections~\ref{sec:public-specs} and~\ref{subsec:checklist}).
+\end{enumerate}
+
+Vacuity checking, mutation of specifications, trace validation and the
+distinction between invariants and action properties all predate this work. We
+claim none of them, and we propose no new verification algorithm. What we add is
+evidence about how these known hazards appear together, unnoticed, in a campaign
+designed with frozen protocols and negative controls, and what it takes to
+expose each one. Section~\ref{sec:threats-validity} collects the limits of the
+study.

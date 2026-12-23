@@ -73,15 +73,16 @@ public class PropertyBasedSecuritySuite {
             Transaction[] accepted = new TxValidator(pool).handleTxs(random.nextBoolean()
                     ? new Transaction[]{tx1, tx2}
                     : new Transaction[]{tx2, tx1});
-            if (accepted.length <= 1) {
+            // Exige exactamente un gasto. Con "a lo sumo uno" un validador que rechaza todo tambien pasaria.
+            if (accepted.length == 1) {
                 passed++;
             } else {
-                failure = "Se aceptaron dos transacciones que gastaban el mismo UTXO.";
+                failure = "Se aceptaron " + accepted.length + " gastos del mismo UTXO en lugar de uno.";
                 break;
             }
         }
         return result("Resistencia a doble gasto UTXO", passed, failure,
-                "Nunca se aceptan dos gastos del mismo UTXO en un mismo lote.");
+                "Se acepta exactamente un gasto de cada UTXO en un mismo lote.");
     }
 
     private SecurityPropertyResult checkInvalidSignatureResistance() {

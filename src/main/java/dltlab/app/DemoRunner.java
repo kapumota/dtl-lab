@@ -195,20 +195,20 @@ public class DemoRunner {
         metrics.put("consenso_grupo_honesto_mayoritario", consensus.largestConsensusGroup());
         metrics.put("consenso_ratio_acuerdo_honesto", consensus.honestAgreementRatio());
         metrics.put("consenso_exito_censura", consensus.censorshipSuccessRatio());
-        System.out.printf("    Nodos: %d, honestos: %d, maliciosos: %d%n",
+        System.out.printf(java.util.Locale.ROOT, "    Nodos: %d, honestos: %d, maliciosos: %d%n",
                 consensus.totalNodes(), consensus.honestNodes(), consensus.maliciousNodes());
-        System.out.printf("    Censores: %d, equivocadores: %d, silenciosos: %d%n",
+        System.out.printf(java.util.Locale.ROOT, "    Censores: %d, equivocadores: %d, silenciosos: %d%n",
                 consensus.censoringNodes(), consensus.equivocatingNodes(), consensus.silentNodes());
-        System.out.printf("    Grupo honesto mayoritario final: %d/%d%n",
+        System.out.printf(java.util.Locale.ROOT, "    Grupo honesto mayoritario final: %d/%d%n",
                 consensus.largestConsensusGroup(), consensus.honestNodes());
-        System.out.printf("    Ratio de acuerdo honesto final: %.2f%%%n", consensus.honestAgreementRatio() * 100.0);
-        System.out.printf("    Exito de censura observado: %.2f%%%n", consensus.censorshipSuccessRatio() * 100.0);
+        System.out.printf(java.util.Locale.ROOT, "    Ratio de acuerdo honesto final: %.2f%%%n", consensus.honestAgreementRatio() * 100.0);
+        System.out.printf(java.util.Locale.ROOT, "    Exito de censura observado: %.2f%%%n", consensus.censorshipSuccessRatio() * 100.0);
 
         ConsensusNetworkVisualizer consensusVisualizer = new ConsensusNetworkVisualizer();
         String consensusAscii = consensusVisualizer.renderAscii(consensus);
         System.out.println("    Ultimas metricas por ronda:");
         consensus.roundMetrics().stream().skip(Math.max(0, consensus.roundMetrics().size() - 3)).forEach(metric ->
-                System.out.printf("      Ronda %d: acuerdo honesto %.2f%%, mensajes=%d, grupos=%d%n",
+                System.out.printf(java.util.Locale.ROOT, "      Ronda %d: acuerdo honesto %.2f%%, mensajes=%d, grupos=%d%n",
                         metric.round(), metric.honestAgreementRatio() * 100.0, metric.totalMessages(), metric.consensusGroups()));
 
         System.out.println("\n[9] Ejecutando resiliencia PoW, eclipse y reputacion...");
@@ -456,6 +456,9 @@ public class DemoRunner {
         BlockChain chain = DemoData.createChainWithGenesis(miner);
         VerificationReport report = verificationReport(chain, new ShardManager(2));
         System.out.println(report.render());
+        if (!report.allPassed()) {
+            throw new IllegalStateException("Una invariante runtime no se cumplio.");
+        }
     }
 
     public void runSecurityOnly() {
@@ -547,7 +550,7 @@ public class DemoRunner {
     }
 
     private void printTxEconomics(String label, Transaction tx, UTXOPool pool) {
-        System.out.printf("    %s: fee=%d, vBytes=%d, feeRate=%.4f sats/vByte%n",
+        System.out.printf(java.util.Locale.ROOT, "    %s: fee=%d, vBytes=%d, feeRate=%.4f sats/vByte%n",
                 label,
                 FeeCalculator.fee(tx, pool),
                 TransactionSizeEstimator.virtualSize(tx),

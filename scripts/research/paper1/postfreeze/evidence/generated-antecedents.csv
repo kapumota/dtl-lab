@@ -1,0 +1,5 @@
+property,antecedent,source_sha256
+DestinationCreditRequiresValidReceipt,destinationCredit[t],600269ca5cad700796769cbeab272bfe38c2659ae1e228e04c43bf804ac1fdb5
+DecisionConsistency,"status[t] = ""Committed""",600269ca5cad700796769cbeab272bfe38c2659ae1e228e04c43bf804ac1fdb5
+EventuallyReleasedAfterTimeout,"status[t] = ""Aborted""",600269ca5cad700796769cbeab272bfe38c2659ae1e228e04c43bf804ac1fdb5
+QuorumRequired,"status[t] = ""Committed""",600269ca5cad700796769cbeab272bfe38c2659ae1e228e04c43bf804ac1fdb5

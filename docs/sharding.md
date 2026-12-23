@@ -39,7 +39,7 @@ CrossShardSession
    ShardManager delega el commit a AtomicCommitProtocol.
    El protocolo entrega el recibo, prepara un CommitPlan y captura un LedgerSnapshot.
    Si confirma, aplica debito, cambio, credito y decision terminal.
-   Si ocurre una excepcion, rollback restaura el estado previo.
+   Si ocurre una excepcion o un Error de la JVM, rollback restaura el estado previo.
 
 3. advanceRound()
    Avanza la ronda logica y expira transferencias no terminales que pasaron su timeout.
@@ -107,4 +107,9 @@ LedgerSnapshot
 
 #### Limitacion intencional
 
-Este no es un protocolo cross-shard productivo. Es una maqueta para visualizar atomicidad, bloqueo, recibos, quorum, fallos y rollback. La Fase 3 no implementa red de mensajes, concurrencia multisesion ni conformidad automática con TLA+ y Alloy.
+Este no es un protocolo cross-shard productivo.
+
+- Todos los shards viven en una JVM. El rollback usa un snapshot en memoria y no sobrevive a la caida del proceso.
+- El identificador de una transferencia se deriva de su contenido. Una transferencia abortada o vencida no puede reenviarse con los mismos datos.
+- `ShardValidator.weight` se registra, pero el quorum cuenta validadores y no pesos.
+- La conformidad con TLA+ se comprueba solo para los escenarios del catalogo.

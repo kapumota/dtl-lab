@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{RQ1 property-result correspondence. Each cell gives completed runs without counterexample over measured runs (ten repetitions per cell). T/O: all ten measured runs reached the 1800~s timeout. Marks on TLC small and medium cells come from Table~\ref{tab:witnesses}. (a) One receipt copy in the small profile, so a replay cannot occur and the replay guard is not exercised. (b) Antecedent unreachable because timeouts are disabled, so the check is vacuous. (c) The aborted disjunct is never exercised; the pending and committed disjuncts are.}
+\label{tab:prop-result}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Alloy} & \multicolumn{3}{c}{TLC} \\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Property & S & M & L & S & M & L \\
+\midrule
+P1 & 10/10 & 10/10 & 10/10 & 10/10$^{a}$ & 10/10 & T/O \\
+P2 & 10/10 & 10/10 & 10/10 & 10/10 & 10/10 & T/O \\
+P3 & 10/10 & 10/10 & 10/10 & 10/10 & 10/10 & T/O \\
+P4 & 10/10 & 10/10 & 10/10 & 10/10$^{b}$ & 10/10$^{b}$ & T/O \\
+P5 & 10/10 & 10/10 & 10/10 & 10/10 & 10/10 & T/O \\
+P6 & 10/10 & 10/10 & 10/10 & 10/10$^{c}$ & 10/10$^{c}$ & T/O \\
+P7 & 10/10 & 10/10 & 10/10 & 10/10$^{c}$ & 10/10$^{c}$ & T/O \\
+\bottomrule
+\end{tabular}
+\end{table}

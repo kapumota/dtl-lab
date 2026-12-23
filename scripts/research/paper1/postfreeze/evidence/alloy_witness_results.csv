@@ -1,0 +1,14 @@
+witness,property,predicate,expected,observed,verdict
+WA01,P1,receipt consumed once,SAT,SAT,MATCH
+WA02,P1,second ready copy pending after consumption,SAT,SAT,MATCH
+WA03,P2,destination credited,SAT,SAT,MATCH
+WA04,P3,transfer committed,SAT,SAT,MATCH
+WA05,P4,transfer aborted,SAT,SAT,MATCH
+WA06,P5,committed with quorum,SAT,SAT,MATCH
+WA07,P5,"prepared, credited, one vote below quorum",SAT,SAT,MATCH
+WA08,P6,committed with credit,SAT,SAT,MATCH
+WA09,P6,aborted with release,SAT,SAT,MATCH
+WA10,P7,committed status persisted across a step,SAT,SAT,MATCH
+WA11,P7,aborted status persisted across a step,SAT,SAT,MATCH
+WA12,concurr.,"one session decided, another locked",SAT,SAT,MATCH
+WA13,P1,receipt use count reaches ManyUses (no action assigns it),UNSAT,UNSAT,MATCH

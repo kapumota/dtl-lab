@@ -1,5 +1,7 @@
 package dltlab.app;
 
+import dltlab.security.Attack;
+import dltlab.security.AttackResult;
 import dltlab.security.CrossShardReplayAttack;
 import dltlab.security.CrossShardTimeoutAttack;
 import dltlab.security.DoubleSpendAttack;
@@ -54,17 +56,27 @@ public class DltLabCLI {
         }
 
         if (args.length >= 2 && args[0].equals("attack")) {
-            switch (args[1]) {
-                case "double-spend" -> System.out.println(new DoubleSpendAttack().run().render());
-                case "invalid-signature" -> System.out.println(new InvalidSignatureAttack().run().render());
-                case "cross-shard-replay" -> System.out.println(new CrossShardReplayAttack().run().render());
-                case "cross-shard-timeout" -> System.out.println(new CrossShardTimeoutAttack().run().render());
-                default -> printHelp();
+            Attack attack = switch (args[1]) {
+                case "double-spend" -> new DoubleSpendAttack();
+                case "invalid-signature" -> new InvalidSignatureAttack();
+                case "cross-shard-replay" -> new CrossShardReplayAttack();
+                case "cross-shard-timeout" -> new CrossShardTimeoutAttack();
+                default -> null;
+            };
+            if (attack != null) {
+                AttackResult result = attack.run();
+                System.out.println(result.render());
+                if (!result.defenseWorked()) {
+                    System.exit(1);
+                }
+                return;
             }
-            return;
         }
 
         printHelp();
+        if (!args[0].equals("help") && !args[0].equals("--help")) {
+            System.exit(2);
+        }
     }
 
     private static void printHelp() {

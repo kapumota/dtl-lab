@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -ne 5 ]]; then
-  echo "Uso: run_tlc.sh <run-id> <tipo> <especificacion> <configuracion> <success|failure>" >&2
+if [[ $# -lt 5 || $# -gt 6 ]]; then
+  echo "Uso: run_tlc.sh <run-id> <tipo> <especificacion> <configuracion> <success|failure> [propiedad-objetivo]" >&2
   exit 2
 fi
 
@@ -11,6 +11,7 @@ KIND="$2"
 SPEC_PATH="$3"
 CFG_PATH="$4"
 EXPECTATION="$5"
+EXPECTED_PROPERTY="${6:-}"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=tool_versions.env
@@ -69,6 +70,7 @@ python3 "$ROOT_DIR/scripts/formal/parse_tlc_results.py" \
   --time-log "$TIME_PATH" \
   --exit-code "$exit_code" \
   --expect "$EXPECTATION" \
+  --expected-property "$EXPECTED_PROPERTY" \
   --rows "$ROWS_PATH" \
   --summary "$SUMMARY_PATH"
 

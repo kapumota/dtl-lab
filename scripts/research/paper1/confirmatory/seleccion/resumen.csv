@@ -1,0 +1,17 @@
+repositorio,especificaciones,elegidas,configuraciones,candidatas,omitidas
+afonsonf/ceph-consensus-spec,2,2,3,3,carpeta antigua 7
+brauner/linux-formal,253,20,1204,56,modulo raiz no identificable 95; valida trazas 4
+cockroachdb/cockroach,2,2,2,2,
+etcd-io/raft,2,2,2,2,valida trazas 1
+hao-ai-lab/veriserve,1,1,3,3,
+mitchellh/tlaplus-radix-tree,3,3,3,3,
+mongodb/mongo,10,10,10,10,
+openlakestream/leaderless-log-protocol,2,2,4,4,
+pingcap/tla-plus,18,18,24,24,
+tezedge/tezedge-specification,16,16,16,16,modulo raiz no identificable 1
+Vanlightly/bookkeeper-tlaplus,4,4,4,4,
+Vanlightly/kafka-tlaplus,7,7,35,19,
+Vanlightly/raft-tlaplus,9,9,9,9,
+Vanlightly/s3-wal-collection,13,13,15,15,
+Vanlightly/table-formats-tlaplus,2,2,2,2,
+DistCompiler/pgo,7,7,10,10,fuera de la parte incluida 12

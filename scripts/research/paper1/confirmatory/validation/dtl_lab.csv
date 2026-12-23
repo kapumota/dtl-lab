@@ -1,0 +1,3 @@
+id,project,spec,module,config,invariants,properties,classes,status,base,once,many,equivalent,undo_occurs,base_states,once_states,violated_once,violated_many,antecedents,unreached,unreached_text,note
+D1,dtl,V2.2,MC,correct_shared.cfg,11,DecisionStable TerminalStable,T T,ok,0,detecta,detecta,no,si,7035,13,Action property DecisionStable is violated.,Action property DecisionStable is violated.,8,0,,sin comprobar bloqueos. 
+D2,dtl,V1,CrossShardCommit,2shards-1transfer.cfg,8,,,ok,0,no_detecta,no_detecta,no,si,14,,,,4,1,"EventuallyReleasedAfterTimeout: status[t] = ""Aborted""",

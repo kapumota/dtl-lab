@@ -1,25 +1,11 @@
 ### Experimentos del Paper 1
 
-#### Propósito
-
-Este directorio almacenará configuraciones y scripts de experimentación del Paper 1.
-
-La Fase 0 no agrega experimentos ejecutables. El directorio se crea para definir desde el inicio una separación clara entre código de producción, configuraciones experimentales y resultados.
-
-#### Contenido previsto
-
-- configuraciones de TLC;
-- scopes y comandos de Alloy;
-- catálogo de mutantes;
-- escenarios Java deterministas;
-- seeds de ejecución;
-- scripts de conformidad;
-- manifiestos de reproducción.
+`paper1/` contiene el protocolo congelado `paper1-q3-v1`, con catorce familias de configuración y 1272 tareas. El detalle de cada archivo está en `paper1/README.md`.
 
 #### Reglas
 
-- No almacenar resultados editados manualmente.
-- No almacenar binarios de herramientas sin una justificación explícita.
-- Cada experimento debe declarar versión de herramientas, commit y configuración.
-- Los scripts deben fallar cuando falta una dependencia obligatoria.
-- Los experimentos del futuro Paper 2 no deben mezclarse con este directorio sin una separación explícita.
+- Los archivos congelados no se editan. Una corrección se publica como errata y el análisis nuevo va en `scripts/research/paper1/postfreeze/`.
+- Los resultados no se guardan aquí. Los datos crudos están en [Zenodo](https://doi.org/10.5281/zenodo.24516596).
+- Cada experimento declara versión de herramientas, commit y configuración.
+- Los scripts fallan cuando falta una dependencia obligatoria.
+- Los experimentos de otros artículos usan un directorio propio.

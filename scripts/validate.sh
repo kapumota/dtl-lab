@@ -72,7 +72,13 @@ fi
 
 echo "4. Compilando con Maven si esta disponible"
 if command -v mvn >/dev/null 2>&1; then
-  mvn -q -DskipTests compile
+  if ! mvn -q -DskipTests compile; then
+    if [[ "${DLT_REQUIRE_MAVEN:-0}" == "1" ]]; then
+      echo "Error: la compilacion con Maven es obligatoria en este entorno." >&2
+      exit 1
+    fi
+    echo "Aviso: Maven no pudo compilar, por ejemplo sin acceso a Maven Central. La compilacion con javac sigue siendo obligatoria."
+  fi
 else
   echo "Maven no encontrado. Se continua con la compilacion por javac de los scripts del proyecto."
 fi

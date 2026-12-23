@@ -23,9 +23,9 @@ bash scripts/validate.sh
 - Estructura mínima del repositorio.
 - Existencia de `README.md`, `LICENCE`, `CHANGELOG.md`, `pom.xml`, `src/main/java`, `src/test/java`, `specs/tla` y `specs/alloy`.
 - Disponibilidad de Java y `javac`.
-- Compilación opcional con Maven cuando `mvn` está disponible.
+- Compilación con Maven cuando `mvn` está disponible. Sin acceso a Maven Central se emite un aviso. Con `DLT_REQUIRE_MAVEN=1`, como en CI, el fallo es obligatorio.
 - Compilación por `javac` mediante los scripts del proyecto.
-- Ejecución del `TestRunner` del proyecto.
+- Ejecución del `TestRunner`, de las pruebas del protocolo, de las regresiones de auditoría y de las puertas G1 y G2.
 - Ejecución de una demostración focalizada de mempool para comprobar el CLI y el pipeline de simulación.
 - Validación del flujo de seguridad mediante el workflow principal `java-ci.yml`.
 - Validación formal estructural de especificaciones TLA+ y Alloy.

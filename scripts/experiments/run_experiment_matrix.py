@@ -307,7 +307,7 @@ def execute_task(
     executor_result_path = task_dir / "executor-result.json"
 
     command = [
-        "/usr/bin/time",
+        os.environ.get("DLT_TIME_COMMAND", "/usr/bin/time"),
         "-v",
         "-o",
         str(time_path),

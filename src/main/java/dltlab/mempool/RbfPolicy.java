@@ -39,7 +39,7 @@ public class RbfPolicy {
             if (fee == Long.MIN_VALUE) {
                 return false;
             }
-            conflictFee += fee;
+            conflictFee = Math.addExact(conflictFee, fee);
             FeeRate rate = FeeCalculator.feeRate(conflict, pool);
             if (rate.compareTo(bestConflictRate) > 0) {
                 bestConflictRate = rate;

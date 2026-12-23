@@ -34,9 +34,17 @@ La clase `TransactionMempool` conserva el metodo simple `add` para compatibilida
 
 La politica `FeeRatePolicy` construye bloques respetando una capacidad en vBytes. La politica `PackageAwarePolicy` ahora tambien puede seleccionar paquetes por capacidad virtual, lo que permite modelar CPFP con mayor precision.
 
+#### Admision
+
+`admit` verifica firma y saldo, y acepta entradas creadas por otra transaccion pendiente. `add` no valida y se conserva para demostraciones.
+
+Cuando un bloque extiende la cadena principal se retiran las transacciones confirmadas y las que gastan las mismas salidas. Una reorganizacion devuelve a la mempool lo que solo estaba en la rama abandonada. Un bloque lateral no modifica la mempool.
+
 #### RBF
 
 RBF significa reemplazo por fee. En esta fase, una transaccion candidata puede reemplazar una transaccion conflictiva si gasta el mismo UTXO y mejora el fee total y el fee rate. Si no mejora ambas condiciones, la mempool rechaza el reemplazo.
+
+El reemplazo retira tambien a los descendientes de la transaccion conflictiva. Su fee debe superar la suma de todo lo retirado.
 
 #### Eviction
 

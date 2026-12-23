@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the archived artifact when using the Paper 1 evidence."
+title: "DLT-Lab: cross-shard commit protocol, formal models and Paper 1 evidence"
+type: software
+authors:
+  - family-names: "Lara Avila"
+    given-names: "César Jesús"
+    affiliation: "Universidad Nacional de Ingeniería"
+repository-code: "https://github.com/kapumota/dtl-lab"
+doi: 10.5281/zenodo.24516596
+license: MIT

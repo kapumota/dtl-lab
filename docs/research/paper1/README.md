@@ -2,17 +2,15 @@
 
 #### Estado
 
-- Fase actual: 8G-F6, verificación de evidencia preservada, DONE.
-- Fases científicas 8A a 8E y manuscrito 8F-A a 8F-J: cerrados.
-- Submission 8G-A a 8G-E: cerrado técnicamente; metadata administrativa y artifact final pendientes.
+- Science of Computer Programming rechazó el manuscrito antes de revisión el 11 de noviembre de 2026 (SCICO-D-26-00855).
+- Versión vigente: `manuscript/paper1/sqj/`, preparada para Software Quality Journal. No enviada.
+- Última auditoría: `AUDITORIA_2026-12-15.md`. Contiene dos erratas sobre RQ2.
+- Fases científicas 8A a 8E: cerradas.
 - Scientific manuscript freeze: `06bea7de70971d5b22d705a2df19137122758c08`.
-- `main` auditado al abrir 8G-F6: `62b3dcdc0755080e10ff22627b2e5e48f3b0581c`.
 - Baseline experimental: `45cb114d61b1df8c605c50700f3cc72d48d157fe`.
 - Fuente de reproducción independiente: `6cd88c377afd23fee4998882f91142d71e7d963e`.
-- Artifact-release revision y submission revision: pendientes; no hay DOI ni URL persistente confirmados.
-- Target actual: Science of Computer Programming (SCP), `Research Papers`, línea principal `Formal techniques`.
+- Artefacto público: https://doi.org/10.5281/zenodo.24516596.
 - Ruta económica prevista: suscripción, sin elegir voluntariamente open access con APC.
-- Estado de envío: `NOT_READY_TO_CLICK_SUBMIT`.
 - Versión visible histórica al cierre de 8B: `v1.1.0-rc.1`.
 - Verificación: acotada, reproducible y con mutantes científicos.
 - Trazas Java: JSONL versionado, determinista y reproducible.
@@ -66,12 +64,9 @@ El Paper 1 estudia un protocolo de commit cross-shard y la relación entre imple
 - bounds y limitaciones declarados
 - ausencia de afirmaciones de refinamiento general
 
-#### Gate actual
+#### Pendiente antes del envío
 
-8G-F6 está cerrado. La integridad del bundle histórico 8E, del raw archive y del `derived-manifest.json` fue comprobada contra los hashes previamente congelados. El verificador versionado aceptó el bundle.
-
-No se repitió la campaña experimental ni se generó evidencia científica nueva.
-
-El camino crítico continúa con el cierre editorial SCP. 8G-F7 y 8G-F8 quedan diferidos como tareas no bloqueantes del artifact público.
-
-El estado de envío permanece `NOT_READY_TO_CLICK_SUBMIT`.
+- Compilar con la plantilla oficial `sn-jnl` y revisar el PDF.
+- Confirmar declaraciones, financiamiento, conflictos, autoría y uso de IA.
+- Contrastar E1 con los datos crudos de Zenodo.
+- Publicar una versión nueva del artefacto con el suplemento posterior a la campaña.

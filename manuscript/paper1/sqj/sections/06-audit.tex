@@ -1,0 +1,309 @@
+\section{Audit of the Evidence}
+\label{sec:audit}
+
+Read as a summary, Section~\ref{sec:results} is favorable: no violation, a perfect
+mutation score, and perfect trace classification. This section reports what we
+found when we asked, for each result, which property, state and input produced it.
+Table~\ref{tab:claim-evidence-ledger} gives the outcome.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Claims and what the evidence supports after the audit.}
+\label{tab:claim-evidence-ledger}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.13\linewidth}p{0.50\linewidth}@{}}
+\toprule
+Claim & Status & Reason \\
+\midrule
+The valid models satisfy P1 to P7 within the bounds & Partial & Some checks are
+vacuous or leave a branch unexercised. The large TLC profile completed only
+post-freeze \\
+The properties detect the formal mutants & Supported, corrected & One target was
+mislabeled. A property-by-property matrix confirms the ten detections \\
+Projected Java traces conform to V1 & Supported & For ten scenarios and the stated
+projection \\
+Altered traces are rejected & Supported & They are edits of abstract traces and
+not Java defects \\
+The Java tests expose ownership defects & Not supported & Two defects passed the
+seven earlier tests \\
+Java commit steps correspond to V2.2 & Contradicted & Three of five recorded
+histories are rejected \\
+Commit is atomic across independent shards & Not tested & V1 has one status per
+transfer. No refinement was proved \\
+The protocol terminates & Not tested & No fairness assumption and no liveness
+check in V1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Wrong property: what the mutants were checked against}
+\label{subsec:rq2-audit}
+
+Comparing the executor with the frozen plan exposed three discrepancies in the
+TLC half of RQ2.
+
+First, the catalogue designates \texttt{DecisionConsistency} (P3) as the target
+of the commit-after-abort mutant, but the configuration that ran contains only
+\texttt{TerminalStateIrreversibility} (P7). The result record copied the property
+name from the catalogue, so the records agree with the plan and disagree with the
+execution. An earlier version of this manuscript noticed that the Alloy mutant
+had a different target and explained it as an effect of the encodings. That
+explanation was wrong.
+
+Second, the plan assigns the medium profile to the TLC mutants, but the executor
+used the small bounds fixed in each configuration file.
+
+Third, the result parser counted any unsuccessful TLC process as a detected
+mutant. A syntax error or an exhausted heap would have raised the mutation score.
+
+We therefore repeated the evaluation with one property per TLC process, a required
+exit code for invariant violation, a required match between the violated and the
+expected property, and both sets of bounds. Table~\ref{tab:kill-matrix} shows the
+70 cells. No cell failed for a tool reason. The five mutants violate their
+recorded targets at both bounds. The score therefore stands, for a reason that the
+original records did not establish.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{TLC mutant-by-property matrix (post-freeze). $\times$: violated.
+$\cdot$: the search completed without a violation. Brackets mark the recorded
+target. Verdicts are the same at the campaign bounds and at the medium bounds.}
+\label{tab:kill-matrix}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Mutant & P1 & P2 & P3 & P4 & P5 & P6 & P7 \\
+\midrule
+no-replay & [$\times$] & $\times$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+credit-before-receipt & $\cdot$ & [$\times$] & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+commit-after-abort & $\cdot$ & $\cdot$ & [$\times$] & $\cdot$ & $\times$ & $\times$ & $\times$ \\
+timeout-without-release & $\cdot$ & $\cdot$ & $\cdot$ & [$\times$] & $\cdot$ & $\times$ & $\cdot$ \\
+quorum-bypass & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & [$\times$] & $\cdot$ & $\cdot$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matrix also shows what a score hides. P6 is the target of no mutant, yet two
+mutants violate it. P3 and P7 fail on the same single mutant, so this catalogue
+gives no evidence that either adds detection power beyond the other. The
+commit-after-abort mutant violates four properties, because it leaves the votes, the
+credit, the release flag and the first decision as the abort had set them. A
+catalogue in which one mutant trips four properties and another trips one does not
+weigh its defects equally, although the score does.
+
+\subsection{Unreached cases: what the valid models exercised}
+\label{subsec:witnesses}
+
+The TLC profiles of RQ1 disable timeouts, and $\mathit{Timeout}$ is the only
+action that aborts a transfer. To measure the consequences, we extended the
+unchanged V1 model with thirteen state predicates, one for each antecedent or
+branch of interest, and asked TLC to refute that each is unreachable. A violation
+is a witness that the case occurs. A completed search shows that it does not occur
+in that profile. Table~\ref{tab:witnesses} gives the 52 runs. Their expected
+outcomes had been derived from structural rules, and all runs agreed with them.
+
+\input{table-witnesses-tlc}
+
+The witnesses change the reading of RQ1 as follows.
+
+\begin{itemize}
+\item \emph{P4 is vacuous in the small and medium TLC profiles.} The aborted state
+is unreachable (W05), so 20 completed checks say nothing about release after a
+timeout.
+\item \emph{P6 and P7 are checked only in part.} Their aborted branch is never
+reached (W09, W11), in 40 completed checks. Their pending and committed branches
+are reached (W04, W08, W10), so these checks are incomplete and not vacuous.
+\item \emph{P1 cannot fail in the small TLC profile.} With one receipt copy, no
+second copy exists to be replayed (W02). Ten completed checks do not exercise the
+replay guard. The medium profile does.
+\item \emph{No RQ1 profile in TLC contains a delayed message} (W13), and the
+small profile contains no concurrent sessions (W12).
+\end{itemize}
+
+Among all checks of valid TLC models, only the ten runs of the RQ4 timeout family
+reach the aborted state, and they check only P4. That family was designed to
+measure cost. It is the only TLC evidence for the property that its name promises.
+
+The Alloy model has a different gap (Table~\ref{tab:witnesses-alloy}). It always
+includes the timeout action, and the witnesses confirm that committed and aborted
+states, concurrent sessions and a pending second receipt are reachable at a scope of
+seven states. But no action of the correct model assigns the use count \texttt{ManyUses}, which
+is what its replay assertion excludes. The assertion cannot fail in the correct
+model by construction, and its value rests on the mutant that assigns that count.
+The same outcome, no counterexample to \texttt{NoReceiptReplay}, therefore means
+three different things: a guard never tested in TLC small, a guard tested in TLC
+medium, and an assertion that cannot fail in Alloy.
+
+\input{table-witnesses-alloy}
+
+\paragraph{The censored profile.}
+\label{subsubsec:rq4-postfreeze-symmetry}
+The 70 timeouts left seven questions open. Shards, transfers and validators are
+interchangeable in V1, so we repeated the large profile with TLC symmetry
+reduction~\citep{emerson1996symmetry}. We also ran a variant that enables the
+timeout and delays one receipt copy, in order to reach the abort branch at the
+large bounds. Both searches exhausted their state graphs without a violation
+(Table~\ref{tab:symmetry}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Large bounds with symmetry reduction (post-freeze), all seven properties
+in one search, two workers, one run per row. Distinct states are representatives.}
+\label{tab:symmetry}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Constants & Generated & Distinct & Depth & Time (s) \\
+\midrule
+RQ1 large, exact & 648,007 & 104,966 & 22 & 255 \\
+RQ1 large, timeout and delay & 2,697,560 & 379,063 & 25 & 1,243 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a control, we ran the medium bounds with timeout and delay, with and without
+symmetry. Both found no violation, with 57,600 distinct states reduced to 1,757,
+and each of the five mutants violated the same first property in both modes. The
+second row of Table~\ref{tab:symmetry} also closes the gap in P6 and P7, because
+it checks them in a state space that contains aborted transfers. These runs used a
+shared virtual machine and do not belong to the cost data. The historical runs
+remain censored.
+
+\subsection{Undiscriminating input: what the Java tests could see}
+\label{subsec:java-g3-forensics}
+
+RQ2 mutates models and RQ3 edits traces, so neither says whether the Java tests
+would notice a Java defect. After the freeze, an exploratory study (G3-v1) applied
+ten manual changes to the Java source. All ten unmodified control tests passed.
+Every mutant compiled, reached the altered code, and failed in the test written
+for it. Table~\ref{tab:g3-full} gives the failures across ten tests per mutant.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{G3-v1 Java mutants and failures among ten tests each. The total is 51
+failures in 100 runs. It counts test exits and is not a detection rate.}
+\label{tab:g3-full}
+\begin{tabular}{@{}lp{0.66\linewidth}r@{}}
+\toprule
+Mutant & Java change & Failures \\
+\midrule
+M02 & Destination output assigned to the original owner & 1 \\
+M03 & Change output assigned to the wrong key & 1 \\
+M04 & Change output inflated by one unit & 8 \\
+M05 & Transfer identifier consumed instead of the receipt identifier & 8 \\
+M06 & Source output not restored on rollback & 7 \\
+M07 & Receipt marked again instead of released on rollback & 7 \\
+M08 & Locking reported as successful when the insertion fails & 2 \\
+M09 & Source shard used as destination in the commit plan & 9 \\
+M10 & Destination output not removed on rollback & 7 \\
+M11 & Joint shard read without synchronization & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M02 and M03 send funds to the wrong owner. Both passed the seven tests that
+existed before the study, and failed only in a new test in which the source owner
+and the beneficiary have different keys. The reason is simple. Let $V_s(L)$ be the
+sum of output amounts in shard $s$ of a ledger $L$. If $L'$ differs from $L$ only
+in the recipient of one output, then $V_s(L)=V_s(L')$ for every $s$, and any
+oracle that reads only these sums gives both ledgers the same verdict. The same
+holds for an oracle that does read owners when the test uses one owner throughout.
+
+The journal-based audit that the project already had reported the divergence as
+soon as it ran on the new input. The gap was therefore in the input and not in the
+detector. The formal evidence could not have revealed it either, since V1 and V2.2
+contain no recipients.
+
+\subsection{Unobservable behavior: what the property class could see}
+\label{subsec:rollback-extension}
+
+The last gap is between the Java implementation and V2.2. Injecting failures at
+the points of Table~\ref{tab:java-commit} gave five recorded histories. In three
+of them a source debit is applied and then restored. V2.2 has no action that
+leaves $\mathsf{Debited}$. Question A2 asks whether V2.2 admits these histories,
+what would make it admit them, and which properties would notice.
+
+\paragraph{Procedure.}
+We used the constants of \fpath{correct_shared.cfg}: two transfers that compete
+for one input, three shards, three validators, quorum two and two receipt copies.
+An observer records the pair (source debited, destination credited) for one
+transfer. Model steps may keep the pair or advance to the next recorded pair. A
+history is admitted when TLC reaches its last pair, and rejected when the search
+ends without reaching it. The extended specification adds one action to the
+unchanged next-state relation:
+\begin{align}
+\mathit{Restore}(t):\ &\mathit{src}_t=\mathsf{Debited}\land
+   \mathit{dec}_t=\mathsf{Commit}\ \longrightarrow\notag\\
+ &\mathit{src}_t'=\mathsf{Locked},\ \mathit{dst}_t'=\mathsf{Prepared},\
+   \text{input, lock and balances restored}.
+\label{eq:restore}
+\end{align}
+Variant A also retracts the decision. Variant B keeps it, so that the effects can
+be applied again.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Java histories and V2.2 properties under the original and the extended
+specifications. Effects are written as (debited, credited).}
+\label{tab:rollback-extension}
+\begin{tabular}{@{}p{0.50\linewidth}ccc@{}}
+\toprule
+ & Original & Variant A & Variant B \\
+\midrule
+Commit: 00, 10, 11 & admitted & admitted & admitted \\
+Failure before any effect: 00 & admitted & admitted & admitted \\
+Failure after debit: 00, 10, 00 & rejected & admitted & admitted \\
+Failure during credit: 00, 10, 00 & rejected & admitted & admitted \\
+Failure after credit: 00, 10, 11, 00 & rejected & admitted & admitted \\
+\midrule
+Distinct reachable states & 7,035 & 7,035 & 7,035 \\
+Eleven state invariants & hold & hold & hold \\
+\texttt{DecisionStable} (transition property) & holds & violated & holds \\
+\texttt{TerminalStable} (transition property) & holds & violated & violated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why no state invariant can notice.}
+The result follows from a general observation.
+
+\begin{quote}
+\textbf{Observation 1.} Let a specification have initial states $I$, next-state
+relation $N$ and reachable states $R$. Add transitions $A$ such that every step of
+$A$ that starts in $R$ also ends in $R$. The reachable states of $(I, N\lor A)$ are
+exactly $R$, so every state invariant has the same verdict on both
+specifications.
+\end{quote}
+
+The inclusion of $R$ is immediate because all old behaviors remain. The converse
+follows by induction on the length of a behavior. In our case the three reachable
+sets are finite, the original is contained in each extension, and all have 7,035
+elements, so they are equal. The verdicts of the eleven invariants, which include
+atomicity, conservation and absence of double spending, could not have changed. Nor
+could those of any invariant added later. Only a property over pairs of states,
+such as \texttt{TerminalStable}, separates the specifications. Observation 1 is
+elementary and reflects the known difference between invariants and action
+properties~\citep{wayne2021action}. The finding is that an implementation behavior
+falls exactly there.
+
+\paragraph{Why finer logging does not help.}
+Cirstea et al.\ describe traces whose grain of atomicity differs from that of the
+specification, and propose to log several transitions in succession or to compose
+actions~\citep{cirstea2025traces}. We did not run their method on its original models. The following argument
+concerns the observation used in this study.
+\texttt{TerminalStable} states that $\mathsf{Debited}$ is never left. Every V2.2
+action preserves it, and so does every finite composition of them. Admitting the
+histories requires a new action and the loss of \texttt{TerminalStable}, or an
+observation that hides the intermediate debit. The disagreement is one of design:
+V2.2 treats an applied debit as final, and Java treats it as provisional until the
+session commits.
+
+\paragraph{Why the campaign gave no hint.}
+V1 sets the credit inside $\mathit{Consume}$ and has no separate debit, so the
+histories collapse before they reach the model, and RQ3 accepts their projections.
+V1 also has only state invariants. P7 expresses a transition obligation through the
+history variable $d_t$, and can fail only where the model updates that variable
+correctly. A perfect mutation score and 300 accepted traces are both compatible
+with the mismatch.

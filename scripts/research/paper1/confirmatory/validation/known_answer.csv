@@ -1,0 +1,15 @@
+id,project,spec,module,config,invariants,properties,classes,status,base,once,many,equivalent,undo_occurs,base_states,once_states,violated_once,violated_many,antecedents,unreached,unreached_text,note
+T01_accion,toy,T01,T01_accion,T01_accion.cfg,0,Crece,T,ok,0,detecta,detecta,no,si,4,4,Action property Crece is violated.,Action property Crece is violated.,0,0,,
+T02_invariante,toy,T02,T02_invariante,T02_invariante.cfg,1,,,ok,0,no_detecta,no_detecta,no,si,4,,,,0,0,,
+T03_ida_vuelta,toy,T03,T03_ida_vuelta,T03_ida_vuelta.cfg,0,Salta,T,ok,0,no_detecta,no_detecta,si,si,2,5,,,0,0,,
+T04_vivacidad,toy,T04,T04_vivacidad,T04_vivacidad.cfg,0,Llega,V,ok,0,no_detecta,detecta,no,si,4,8,,Temporal property Llega was violated.,0,0,,
+T05_estable,toy,T05,T05_estable,T05_estable.cfg,0,Fin,T,ok,0,detecta,detecta,no,si,4,8,Temporal property Fin was violated.,Temporal property Fin was violated.,0,0,,
+T06_refina,toy,T06,T06_refina,T06_refina.cfg,0,Ref,R,ok,0,detecta,detecta,no,si,4,4,"Action property line 6, col 17 to line 6, col 26 of module AbsCont is violated.","Action property line 6, col 17 to line 6, col 26 of module AbsCont is violated.",0,0,,
+T07_respuesta,toy,T07,T07_respuesta,T07_respuesta.cfg,0,Resp,V,ok,0,detecta,detecta,no,si,3,6,Temporal property Resp was violated.,Temporal property Resp was violated.,0,0,,
+T08_vacua,toy,T08,T08_vacua,T08_vacua.cfg,1,,,ok,0,no_detecta,no_detecta,no,si,4,,,,2,1,Mala: x = 7,
+T09_init_next,toy,T09,T09_init_next,T09_init_next.cfg,0,Crece,T,ok,0,detecta,detecta,no,si,4,4,Action property Crece is violated.,Action property Crece is violated.,0,0,,
+T10_envuelta,toy,T10,T10_envuelta,T10_envuelta.cfg,0,Crece,T,ok,0,detecta,detecta,no,si,4,4,Action property Crece is violated.,Action property Crece is violated.,0,0,,
+T11_limite,toy,T11,T11_limite,T11_limite.cfg,0,Nada,T,ok,0,no_detecta,no_detecta,no,si,216000,864001,,,0,0,,
+T12_mixta,toy,T12,T12_mixta,T12_mixta.cfg,0,Mix,M,ok,0,no_detecta,detecta,no,si,4,8,,Temporal property Mix was violated.,0,0,,
+T13_anidada,toy,T13,T13_anidada,T13_anidada.cfg,2,,,ok,0,no_detecta,no_detecta,no,si,4,,,,3,1,Anid: i # j y x = 9 /\ i = 0,sin comprobar bloqueos. 
+T14_disyuncion,toy,T14,T14_disyuncion,T14_disyuncion.cfg,1,,,ok,0,no_detecta,no_detecta,no,si,4,,,,0,0,,

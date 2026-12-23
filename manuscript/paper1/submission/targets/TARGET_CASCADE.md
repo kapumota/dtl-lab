@@ -1,5 +1,7 @@
 ### Target Cascade 8G-B
 
+> Registro histórico. La versión vigente del manuscrito está en `manuscript/paper1/sqj/`.
+
 #### Scientific baseline
 
 Commit:

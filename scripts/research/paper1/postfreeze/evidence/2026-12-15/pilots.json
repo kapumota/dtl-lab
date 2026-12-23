@@ -1,0 +1,94 @@
+{
+ "generated": [
+  {
+   "case": "DestinationCreditRequiresValidReceipt",
+   "expected": "REACHED",
+   "observed": "REACHED",
+   "rc": 12
+  },
+  {
+   "case": "DecisionConsistency",
+   "expected": "REACHED",
+   "observed": "REACHED",
+   "rc": 12
+  },
+  {
+   "case": "EventuallyReleasedAfterTimeout",
+   "expected": "UNREACHABLE",
+   "observed": "UNREACHABLE",
+   "rc": 0
+  },
+  {
+   "case": "QuorumRequired",
+   "expected": "REACHED",
+   "observed": "REACHED",
+   "rc": 12
+  }
+ ],
+ "v11": [
+  {
+   "case": "NoValueLossAtTermination",
+   "expected": "PASS",
+   "observed": "PASS",
+   "rc": 0
+  },
+  {
+   "case": "TerminalStateIrreversibility",
+   "expected": "PASS",
+   "observed": "PASS",
+   "rc": 0
+  },
+  {
+   "case": "NotReach_W05",
+   "expected": "REACHED",
+   "observed": "REACHED",
+   "rc": 12
+  }
+ ],
+ "quorum": [
+  {
+   "case": "QuorumRequired",
+   "expected": "PASS",
+   "observed": "PASS",
+   "rc": 0
+  },
+  {
+   "case": "NotReach_W04",
+   "expected": "REACHED",
+   "observed": "REACHED",
+   "rc": 12
+  }
+ ],
+ "g2": [
+  {
+   "case": "normal",
+   "expected": "REACHED",
+   "observed": "REACHED",
+   "rc": 12
+  },
+  {
+   "case": "rollback_AFTER_RECEIPT_CONSUMED",
+   "expected": "REACHED",
+   "observed": "REACHED",
+   "rc": 12
+  },
+  {
+   "case": "rollback_AFTER_SOURCE_DEBIT",
+   "expected": "UNREACHABLE",
+   "observed": "UNREACHABLE",
+   "rc": 0
+  },
+  {
+   "case": "rollback_DURING_TARGET_CREDIT",
+   "expected": "UNREACHABLE",
+   "observed": "UNREACHABLE",
+   "rc": 0
+  },
+  {
+   "case": "rollback_AFTER_TARGET_CREDIT",
+   "expected": "UNREACHABLE",
+   "observed": "UNREACHABLE",
+   "rc": 0
+  }
+ ]
+}

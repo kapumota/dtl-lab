@@ -37,8 +37,8 @@ if ! git diff --check; then exit 5; fi
 
 # Compilar y ejecutar el nuevo test sobre las clases REALES, no sobre fixtures.
 mkdir -p build/classes build/test-classes
-javac --release 17 -d build/classes $(find src/main/java -name '*.java')
-javac --release 17 -cp build/classes -d build/test-classes \
+javac --release 17 -encoding UTF-8 -d build/classes $(find src/main/java -name '*.java')
+javac --release 17 -encoding UTF-8 -cp build/classes -d build/test-classes \
   $(find src/test/java -name '*.java')
 java -cp build/classes:build/test-classes \
   dltlab.conformance.v2.V2IntermediateAuditTest > "$out/g2_p2_control.log" 2>&1

@@ -1,0 +1,167 @@
+\section{The System and Its Models}
+\label{sec:cross-shard-model}
+
+The subject has four parts: a Java implementation, a TLA+ model and an Alloy
+model used in the frozen campaign (V1), and a later TLA+ model with separate
+source and destination effects (V2.2).
+
+\subsection{Java implementation}
+\label{subsec:atomic-commit}
+
+Each shard keeps a ledger of unspent transaction outputs (UTXOs). A transfer is
+a session that locks a source output, creates and delivers a receipt, prepares
+the destination, and commits. The session ends in \texttt{COMMITTED},
+\texttt{ABORTED}, \texttt{TIMED\_OUT} or \texttt{FAILED\_VALIDATION}, and no
+transition leaves these states. Deadlines use logical rounds, receipts are
+assumed authentic, and a quorum of approvals stands for a consensus that is not
+modeled. Table~\ref{tab:java-commit} gives the order of effects in the commit
+operation, which runs under one monitor in one Java virtual machine (JVM).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Java commit of one transfer with source output $x$, amount $m$ and
+destination owner $r$. $F_1$ to $F_4$ are failure-injection points.}
+\label{tab:java-commit}
+\begin{tabular}{@{}rp{0.60\linewidth}p{0.28\linewidth}@{}}
+\toprule
+Step & Operation & On failure \\
+\midrule
+1 & Reject a missing or terminal session. Expire it if the logical round
+exceeds its deadline. & no ledger change \\
+2 & Deliver the receipt if it was only created. & no ledger change \\
+3 & Require destination approvals $\geq q$ and an unused receipt identifier.
+& release the source lock and end in \texttt{FAILED\_VALIDATION} \\
+4 & Check the owner signature, the lock, $0<m\leq\mathit{value}(x)$ and the
+absence of both new outputs. Capture the snapshot. & exception, no ledger change \\
+5 & Move the session to \texttt{DESTINATION\_PREPARED}. & restore snapshot \\
+6 & Mark the receipt as consumed. $F_1$. & restore snapshot \\
+7 & Remove $x$, unlock it, and add change $\mathit{value}(x)-m$ to the source
+when positive. $F_2$. & restore snapshot \\
+8 & $F_3$. Add output $(m,r)$ to the destination. $F_4$. & restore snapshot \\
+9 & Move the session to \texttt{COMMITTED}. & restore snapshot \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A failure in steps 5 to 9 restores the source output, its lock, the receipt, the
+new outputs and the session from an in-memory snapshot. An in-memory journal
+records each stage and whether the restoration completed. In the revision that
+produced the archived evidence, restoration covered Java runtime exceptions only.
+A JVM \texttt{Error} injected at $F_2$ or $F_3$ left 40 units of an initial 100.
+The current revision restores the snapshot in both cases. No archived experiment
+injected an \texttt{Error}, so no recorded result changes.
+
+\subsection{V1 models}
+\label{subsec:transition-relations}
+
+Let $T$, $S$ and $V$ be the finite sets of transfers, shards and validators, $q$
+the quorum, $k$ the number of receipt copies, $D\subseteq 1..k$ the copies that
+start delayed, and $\mathit{TO}$ the switch \texttt{EnableTimeout}. Every
+$t\in T$ has a status $s_t$, a first terminal decision $d_t$, a source $a_t$ and
+a different target $b_t$, a lock flag $\ell_t$, a receipt owner $o_t$, a use
+counter $u_t$, flags $c_t$ (credited) and $f_t$ (released), and a vote set $v_t$.
+The set $M$ holds messages $(t,i,\delta)$, where $\delta$ says whether copy $i$
+is delayed. Initially $s_t=\mathsf{Pending}$, $d_t=o_t=\mathsf{None}$, $u_t=0$,
+all flags are false, and $v_t=M=\emptyset$. Table~\ref{tab:v1-actions} gives the
+complete transition relation.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{V1 TLA+ transition relation. $\mathit{Next}$ is the disjunction of
+these actions over $t\in T$, $i\in 1..k$ and $w\in V$, plus an explicit
+stuttering step. Mutant-only actions are excluded.}
+\label{tab:v1-actions}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.37\linewidth}p{0.40\linewidth}@{}}
+\toprule
+Action & Guard & Effect \\
+\midrule
+$\mathit{Lock}(t)$ & $s_t=\mathsf{Pending}$ &
+$s_t'=\mathsf{Locked}$, $\ell_t'=\top$,
+$M'=M\cup\{(t,i,i\in D): i\in 1..k\}$ \\
+$\mathit{Release}(t,i)$ & $(t,i,\top)\in M$ &
+replace $(t,i,\top)$ by $(t,i,\bot)$ in $M$ \\
+$\mathit{Consume}(t,i)$ & $(t,i,\bot)\in M$, $\ell_t$, $s_t=\mathsf{Locked}$,
+$u_t=0$, $\neg c_t$ &
+$s_t'=\mathsf{Prepared}$, $o_t'=b_t$, $u_t'=u_t+1$, $c_t'=\top$,
+$M'=M\setminus\{(t,i,\bot)\}$ \\
+$\mathit{Vote}(t,w)$ & $s_t=\mathsf{Prepared}$, $w\notin v_t$ &
+$v_t'=v_t\cup\{w\}$ \\
+$\mathit{Commit}(t)$ & $s_t=\mathsf{Prepared}$, $c_t$, $|v_t|\geq q$ &
+$s_t'=d_t'=\mathsf{Committed}$ \\
+$\mathit{Timeout}(t)$ & $\mathit{TO}$, $s_t=\mathsf{Locked}$, $\neg c_t$ &
+$s_t'=d_t'=\mathsf{Aborted}$, $\ell_t'=\bot$, $f_t'=\top$, remove the
+messages of $t$ from $M$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two consequences matter later. $\mathit{Timeout}$ is the only action that reaches
+$\mathsf{Aborted}$, so that state is unreachable when $\mathit{TO}=\bot$. And
+$\mathit{Consume}$ sets the credit before any vote is cast, so a V1 credit is a
+tentative indicator and not a ledger update.
+
+The Alloy model represents the same concerns as a bounded sequence of relational
+states. It counts uses per receipt atom, always includes the timeout action, and
+fixes the quorum at two votes. Its assertions carry the same seven names as the
+TLA+ properties in Table~\ref{tab:properties}, but their encodings and state
+spaces differ.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The seven V1 properties, quantified over $t\in T$. All are state
+invariants in TLA+, including P4, whose historical name suggests liveness.}
+\label{tab:properties}
+\label{subsec:properties}
+\begin{tabular}{@{}lp{0.40\linewidth}p{0.48\linewidth}@{}}
+\toprule
+ & Name & Definition \\
+\midrule
+P1 & \texttt{NoReceiptReplay} & $u_t\leq 1$ \\
+P2 & \texttt{DestinationCredit\allowbreak RequiresValidReceipt} &
+$c_t\Rightarrow(\ell_t\land o_t=b_t\land u_t=1)$ \\
+P3 & \texttt{DecisionConsistency} & $s_t=\mathsf{Committed}\Rightarrow\neg f_t$ \\
+P4 & \texttt{EventuallyReleased\allowbreak AfterTimeout} &
+$s_t=\mathsf{Aborted}\Rightarrow f_t$ \\
+P5 & \texttt{QuorumRequired} & $s_t=\mathsf{Committed}\Rightarrow|v_t|\geq q$ \\
+P6 & \texttt{NoValueLoss\allowbreak AtTermination} &
+$s_t\in\{\mathsf{Pending},\mathsf{Locked},\mathsf{Prepared}\}$, or
+$s_t=\mathsf{Committed}\land c_t$, or $s_t=\mathsf{Aborted}\land f_t$ \\
+P7 & \texttt{TerminalState\allowbreak Irreversibility} &
+$d_t=\mathsf{None}$ and $s_t$ is not terminal, or $d_t=s_t$ and $s_t$ is
+terminal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{V2.2 model}
+\label{subsec:v22}
+
+V2.2 gives each transfer a source state, a destination state and a coordinator
+decision. After $\mathit{DecideCommit}(t)$, which requires $|v_t|\geq q$ and no
+earlier decision, the two shards apply the decision independently:
+\begin{align}
+\mathit{ApplySrc}(t)&:\ \mathit{src}_t=\mathsf{Locked}\land
+  \mathit{dec}_t=\mathsf{Commit}\ \longrightarrow\
+  \mathit{src}_t'=\mathsf{Debited},\ \mathit{bal}_{a_t}\mathrel{-}=m_t,\notag\\
+\mathit{ApplyDst}(t)&:\ \mathit{dst}_t=\mathsf{Prepared}\land
+  \mathit{dec}_t=\mathsf{Commit}\ \longrightarrow\
+  \mathit{dst}_t'=\mathsf{Credited},\ \mathit{bal}_{b_t}\mathrel{+}=m_t.
+\label{eq:v22-apply}
+\end{align}
+An abort decision leads to $\mathsf{Released}$ and $\mathsf{Rejected}$. The model
+therefore represents a transfer that is debited and not yet credited, which V1
+cannot. No V2.2 action leaves $\mathsf{Debited}$ or $\mathsf{Credited}$.
+
+\subsection{From Java to V1}
+\label{subsec:formal-abstraction}
+
+Trace replay projects Java events to V1 actions. \texttt{CREATED} maps to
+$\mathsf{Pending}$, the lock and receipt states to $\mathsf{Locked}$,
+\texttt{DESTINATION\_PREPARED} to $\mathsf{Prepared}$, \texttt{COMMITTED} to
+$\mathsf{Committed}$, and the three failure states to $\mathsf{Aborted}$.
+Approval counts become canonical validator identities, and some network events
+become stuttering steps. Replay thus tests the compatibility of this projection
+with V1 and is not a refinement proof.

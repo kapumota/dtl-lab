@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Alloy reachability witnesses at the post-freeze witness scope (7 states, 2 transfers, 2 shards, 3 validators, 4 receipts, 20 messages). SAT: the predicate is reachable. UNSAT: unreachable.}
+\label{tab:witnesses-alloy}
+\begin{tabular}{llp{6.2cm}c}
+\toprule
+Id & Prop. & Predicate & Result \\
+\midrule
+WA01 & P1 & receipt consumed once & SAT \\
+WA02 & P1 & second ready copy pending after consumption & SAT \\
+WA03 & P2 & destination credited & SAT \\
+WA04 & P3 & transfer committed & SAT \\
+WA05 & P4 & transfer aborted & SAT \\
+WA06 & P5 & committed with quorum & SAT \\
+WA07 & P5 & prepared, credited, one vote below quorum & SAT \\
+WA08 & P6 & committed with credit & SAT \\
+WA09 & P6 & aborted with release & SAT \\
+WA10 & P7 & committed status persisted across a step & SAT \\
+WA11 & P7 & aborted status persisted across a step & SAT \\
+WA12 & concurr. & one session decided, another locked & SAT \\
+WA13 & P1 & receipt use count reaches ManyUses (no action assigns it) & UNSAT \\
+\bottomrule
+\end{tabular}
+\end{table}
