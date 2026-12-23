@@ -194,7 +194,8 @@ public final class AtomicCommitProtocol implements CrossShardProtocol {
             applyCommit(plan, attemptId);
             context.observe(receiptId, CONFIRMED);
             return new CommitResult(transferId, true, session.status(), session.reason(), false);
-        } catch (RuntimeException error) {
+        } catch (RuntimeException | Error error) {
+            // Un Error de la JVM tambien interrumpe la aplicacion parcial y exige restaurar el ledger.
             recordAttempt(attemptId, session, CommitAttemptJournal.Stage.ROLLBACK_STARTED,
                     error.getClass().getSimpleName());
             try {
@@ -210,6 +211,9 @@ public final class AtomicCommitProtocol implements CrossShardProtocol {
                 error.addSuppressed(rollbackError);
                 throw new ProtocolException(transferId,
                         "El commit fallo y el rollback no pudo completarse.", false, error);
+            }
+            if (error instanceof Error fatal) {
+                throw fatal;
             }
             throw new ProtocolException(transferId,
                     "El commit fallo y el estado previo fue restaurado.", true, error);

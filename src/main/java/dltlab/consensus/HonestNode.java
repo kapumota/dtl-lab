@@ -16,6 +16,7 @@ public class HonestNode implements ConsensusNode {
     private final Map<String, Transaction> known = new HashMap<>();
     private final Map<String, Set<Integer>> votersByTx = new HashMap<>();
     private int currentRound = 0;
+    private boolean roundDriven;
     private Set<Transaction> cachedProposal = new HashSet<>();
 
     public HonestNode(int totalRounds, double thresholdRatio) {
@@ -43,13 +44,17 @@ public class HonestNode implements ConsensusNode {
 
     @Override
     public void beginRound(int round) {
+        roundDriven = true;
         currentRound = round + 1;
         cachedProposal = buildProposal();
     }
 
     @Override
     public Set<Transaction> sendToFollowers() {
-        currentRound++;
+        // El simulador simple no anuncia rondas y cuenta envios. Con beginRound la ronda ya esta fijada.
+        if (!roundDriven) {
+            currentRound++;
+        }
         return buildProposal();
     }
 

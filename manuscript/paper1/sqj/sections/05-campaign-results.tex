@@ -1,0 +1,84 @@
+\section{Results of the Frozen Campaign}
+\label{sec:results}
+
+This section reports what the campaign recorded. Section~\ref{sec:audit} examines
+what those records support.
+
+\subsection{RQ1: bounded property checks}
+\label{subsec:rq1-results}
+
+RQ1 comprised 420 measured runs, ten for each of the 42 combinations of tool,
+property and profile. All 210 Alloy runs and the 140 TLC runs of the small and
+medium profiles completed without a counterexample. The 70 TLC runs of the large
+profile reached the 1,800-second limit. Table~\ref{tab:prop-result} gives the
+outcome by property, with marks that anticipate the audit. No run ended with a
+memory or tool error.
+
+\input{table-property-result}
+
+H1 is partially supported. It holds for 35 of the 42 combinations, and the
+remaining seven were left without a verdict by the campaign.
+
+\subsection{RQ2: mutants of the formal models}
+\label{subsec:rq2-results}
+
+Every measured run of the ten mutants ended with a counterexample, with the same
+outcome in all ten repetitions. The recorded mutation score was $10/10$. The
+audit confirms the score and corrects the reason recorded for it
+(Section~\ref{subsec:rq2-audit}). H2 is supported for this catalogue, after that
+correction. The catalogue removes selected guards, several of which imply the
+target property almost directly, so the score measures sensitivity to those ten
+changes and nothing broader.
+
+\subsection{RQ3: trace replay}
+\label{subsec:rq3-results}
+
+All 300 projections of valid Java executions were accepted. All 300 altered
+traces were rejected, each at the expected step, action and transfer. The valid
+scenarios cover normal commit, timeout, duplicate and delayed receipts, commit
+and timeout in the same round, conflicting use of one output, transfers in both
+directions, an unavailable target, insufficient quorum, and concurrent sessions.
+The altered traces include commit from a pending state, commit after abort,
+receipt replay, credit without a receipt, timeout without release, missing
+quorum, duplicate votes, changed identifiers, changed topology, and consumption
+before locking.
+
+H3 is supported for these twenty cases. Thirty seeds per case do not make 600
+independent observations, so we give no confidence interval for future traces.
+
+\subsection{RQ4: cost}
+\label{subsec:rq4-results}
+
+Table~\ref{tab:rq4-cost} summarizes 460 measured runs. The bound profiles reuse
+the RQ1 runs, and four additional TLC families vary the enabled faults at the
+medium bounds. Cost grew with the profile in both tools. From small to large, the
+median time of Alloy grew by a factor of 3.04 and its memory by 1.77. Median
+distinct states in TLC grew from 14 to 24,336 between small and medium.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{RQ4 cost. Medians over completed runs. RSS is the maximum resident
+memory.}
+\label{tab:rq4-cost}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Tool & Profile & Runs & Timeouts & Time (s) & RSS (MiB) \\
+\midrule
+Alloy & Small  & 70 & 0  & 0.52 & 176 \\
+Alloy & Medium & 70 & 0  & 0.77 & 292 \\
+Alloy & Large  & 70 & 0  & 1.57 & 310 \\
+TLC   & Small  & 70 & 0  & 0.67 & 140 \\
+TLC   & Medium & 70 & 0  & 1.12 & 587 \\
+TLC   & Large  & 70 & 70 & --   & -- \\
+\midrule
+TLC medium & Normal & 10 & 0 & 0.87 & 371 \\
+TLC medium & Unanimity (3 of 3) & 10 & 0 & 1.07 & 482 \\
+TLC medium & Replay & 10 & 0 & 1.12 & 590 \\
+TLC medium & Timeout & 10 & 0 & 1.57 & 804 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+H4 remains unconfirmed. Three ordered profiles, one of them censored for TLC, show
+growth and cannot establish its form.

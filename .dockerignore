@@ -1,0 +1,8 @@
+.git
+.formal-tools
+verification-output
+**/__pycache__
+**/*.pyc
+docs/research/paper1/editorial
+**/clave_NO_COMPARTIR.json
+**/REGISTRO_DOI.txt

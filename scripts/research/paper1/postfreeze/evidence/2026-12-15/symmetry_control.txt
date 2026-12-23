@@ -1,0 +1,12 @@
+CrossShardCommit simetria=no rc=0  250596 states generated, 57600 distinct states found, 0 states left on queue.
+CrossShardCommit simetria=yes rc=0  7695 states generated, 1757 distinct states found, 0 states left on queue.
+NoReplayProtection simetria=no rc=12 Invariant NoReceiptReplay is violated 1732 states generated, 956 distinct states found, 588 states left on queue.
+NoReplayProtection simetria=yes rc=12 Invariant NoReceiptReplay is violated 215 states generated, 80 distinct states found, 41 states left on queue.
+CreditBeforeReceipt simetria=no rc=12 Invariant DestinationCreditRequiresValidReceipt is violated 148 states generated, 112 distinct states found, 74 states left on queue.
+CreditBeforeReceipt simetria=yes rc=12 Invariant DestinationCreditRequiresValidReceipt is violated 55 states generated, 15 distinct states found, 8 states left on queue.
+CommitAfterAbort simetria=no rc=12 Invariant DecisionConsistency is violated 524 states generated, 372 distinct states found, 259 states left on queue.
+CommitAfterAbort simetria=yes rc=12 Invariant DecisionConsistency is violated 101 states generated, 41 distinct states found, 25 states left on queue.
+TimeoutWithoutRelease simetria=no rc=12 Invariant EventuallyReleasedAfterTimeout is violated 148 states generated, 112 distinct states found, 74 states left on queue.
+TimeoutWithoutRelease simetria=yes rc=12 Invariant EventuallyReleasedAfterTimeout is violated 55 states generated, 15 distinct states found, 8 states left on queue.
+QuorumBypass simetria=no rc=12 Invariant QuorumRequired is violated 522 states generated, 372 distinct states found, 260 states left on queue.
+QuorumBypass simetria=yes rc=12 Invariant QuorumRequired is violated 99 states generated, 41 distinct states found, 26 states left on queue.

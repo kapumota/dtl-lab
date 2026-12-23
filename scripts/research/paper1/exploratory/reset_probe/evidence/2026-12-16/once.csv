@@ -1,0 +1,43 @@
+spec,config,grupo,propiedades,tipos,preexistia,rc_unico,violada_unico,violada_ilimitado
+DiningPhilosophers,DiningPhilosophers.cfg,vivacidad,NoLivelock NoStarvation,liveness liveness,yes,0,,Temporal properties NoLivelock and NoStarvation were violated.
+DiningPhilosophers,DiningPhilosophersPCal.cfg,vivacidad,NobodyStarves,liveness,no,0,,Temporal property NobodyStarves was violated.
+Disruptor,MCDisruptor_MPMC_liveliness.cfg,vivacidad,Liveliness,liveness,no,0,,Temporal property Liveliness was violated.
+Disruptor,MCDisruptor_SPMC.cfg,vivacidad,Liveliness,liveness,no,0,,Temporal property Liveliness was violated.
+GermanProtocol,MCGermanControl.cfg,accion_refinamiento,Refinement,refinement,no,13,"Action property line 157, col 17 to line 157, col 29 of module GermanCMPWithMutex is violated.","Action property line 157, col 17 to line 157, col 29 of module GermanCMPWithMutex is violated."
+GermanProtocol,MCGermanData.cfg,accion_refinamiento,Refinement,refinement,no,13,"Action property line 118, col 17 to line 118, col 29 of module GermanControl is violated.","Action property line 118, col 17 to line 118, col 29 of module GermanControl is violated."
+Moving_Cat_Puzzle,CatEvenBoxes.cfg,vivacidad,Victory,liveness,no,0,,Temporal property Victory was violated.
+Moving_Cat_Puzzle,CatOddBoxes.cfg,vivacidad,Victory,liveness,no,0,,Temporal property Victory was violated.
+MultiCarElevator,ElevatorLivenessMedium.cfg,vivacidad,TemporalInvariant,liveness,yes,13,Temporal property TemporalInvariant was violated.,Temporal property TemporalInvariant was violated.
+Prisoners,Prisoners.cfg,vivacidad,Safety Liveness,state liveness,no,0,,Temporal property Liveness was violated.
+Prisoners_Single_Switch,Prisoner.cfg,vivacidad,Terminating,liveness,no,0,,Temporal property Terminating was violated.
+Prisoners_Single_Switch,PrisonerLightUnknown.cfg,vivacidad,Terminating,liveness,no,0,,Temporal property Terminating was violated.
+ReadersWriters,MC.cfg,vivacidad,Liveness,liveness,yes,0,,Temporal property Liveness was violated.
+SDP_Verification,MC.cfg,vivacidad,SPA_AvailableProperty SPA_AntiDosProperty UserAccessAvailProperty SvrHidenProperty FwRuleConsistentProperty FwCorrectProperty,liveness liveness liveness liveness liveness liveness,no,0,,"Temporal properties SPA_AvailableProperty, UserAccessAvailProperty, FwRuleConsistentProperty, and FwCorrectProperty were violated."
+SimplifiedFastPaxos,FastPaxos.cfg,accion_refinamiento,PaxosConsistency,action,no,13,Action property PaxosConsistency is violated.,Action property PaxosConsistency is violated.
+SimplifiedFastPaxos,Paxos.cfg,accion_refinamiento,PaxosConsistency,action,no,13,Action property PaxosConsistency is violated.,Action property PaxosConsistency is violated.
+SingleLaneBridge,MC.cfg,vivacidad,CarsInBridgeExitBridge CarsEnterBridge,liveness liveness,yes,0,,Temporal property CarsEnterBridge was violated.
+SpanningTree,SpanTree.cfg,vivacidad,Liveness Safety,liveness state,no,0,,Temporal property Liveness was violated.
+SpanningTree,SpanTreeRandom.cfg,vivacidad,Liveness Safety,liveness state,no,0,,Temporal property Liveness was violated.
+SpanningTree,SpanTreeTest4Nodes.cfg,vivacidad,Liveness Safety,liveness state,no,0,,Temporal property Liveness was violated.
+SpecificationRefinement,good.cfg,accion_refinamiento,Refinement RefinesBad,refinement refinement,no,13,"Action property line 37, col 17 to line 37, col 29 of module bad is violated.","Action property line 37, col 17 to line 37, col 29 of module bad is violated."
+SpecifyingSystems,MCWriteThroughCache.cfg,accion_refinamiento,LM_Inner_ISpec,action,yes,13,"Action property line 88, col 25 to line 88, col 71 of module MCWriteThroughCache is violated.","Action property line 88, col 25 to line 88, col 71 of module MCWriteThroughCache is violated."
+SpecifyingSystems,HourClock2.cfg,accion_refinamiento,HC2,action,no,13,"Action property line 16, col 19 to line 16, col 31 of module HourClock2 is violated.","Action property line 16, col 19 to line 16, col 31 of module HourClock2 is violated."
+SpecifyingSystems,LiveHourClock.cfg,vivacidad,AlwaysTick AllTimes TypeInvariance,liveness liveness state,no,0,,Temporal property AllTimes was violated.
+SpecifyingSystems,MCLiveWriteThroughCache.cfg,accion_refinamiento,LM_Inner_LISpec LM_Inner_Liveness,other liveness,yes,13,"Action property line 106, col 25 to line 106, col 71 of module MCLiveWriteThroughCache is violated.","Action property line 106, col 25 to line 106, col 71 of module MCLiveWriteThroughCache is violated."
+SpecifyingSystems,MCAlternatingBit.cfg,accion_refinamiento,ABCSpec SentLeadsToRcvd,unresolved liveness,yes,13,"Action property line 39, col 23 to line 39, col 39 of module ABCorrectness is violated.","Action property line 39, col 23 to line 39, col 39 of module ABCorrectness is violated."
+acp,ACP_NB_TLC.cfg,accion_refinamiento,AC1 AC2 AC3_1 AC4_alt AC3_2 AC5,state state state action liveness liveness,no,13,Action property AC4_alt is violated.,Action property AC4_alt is violated.
+allocator,AllocatorImplementation.cfg,accion_refinamiento,SchedAllocator,other,yes,13,"Action property line 124, col 22 to line 124, col 34 of module SchedulingAllocator is violated.","Action property line 124, col 22 to line 124, col 34 of module SchedulingAllocator is violated."
+allocator,AllocatorRefinement.cfg,accion_refinamiento,SimpleAllocator,other,yes,13,"Action property line 72, col 14 to line 72, col 26 of module SimpleAllocator is violated.","Action property line 72, col 14 to line 72, col 26 of module SimpleAllocator is violated."
+allocator,SchedulingAllocator.cfg,vivacidad,ClientsWillReturn InfOftenSatisfied ClientsWillObtain,liveness liveness liveness,yes,13,Temporal property ClientsWillObtain was violated.,Temporal property ClientsWillObtain was violated.
+allocator,SimpleAllocator.cfg,vivacidad,ClientsWillReturn ClientsWillObtain InfOftenSatisfied,liveness liveness liveness,yes,13,Temporal property ClientsWillObtain was violated.,Temporal property ClientsWillObtain was violated.
+barriers,Barrier.cfg,accion_refinamiento,BarrierProperty,action,yes,13,"Action property line 38, col 6 to line 38, col 80 of module Barrier is violated.","Action property line 38, col 6 to line 38, col 80 of module Barrier is violated."
+byihive,VoucherIssue.cfg,accion_refinamiento,VSpec,unresolved,no,13,"Action property line 90, col 19 to line 90, col 48 of module VoucherLifeCycle is violated.","Action property line 90, col 19 to line 90, col 48 of module VoucherLifeCycle is violated."
+ewd840,EWD840.cfg,accion_refinamiento,Liveness TDSpec,liveness refinement,yes,13,"Action property line 54, col 17 to line 54, col 29 of module SyncTerminationDetection is violated.","Action property line 54, col 17 to line 54, col 29 of module SyncTerminationDetection is violated."
+ewd840,SyncTerminationDetection.cfg,vivacidad,Quiescence Liveness,state liveness,no,13,Temporal property Quiescence was violated.,Temporal properties Quiescence and Liveness were violated.
+ewd998,AsyncTerminationDetection.cfg,vivacidad,Quiescence Live,state liveness,yes,13,Temporal property Quiescence was violated.,Temporal properties Quiescence and Live were violated.
+ewd998,EWD998ChanID.cfg,accion_refinamiento,EWD998ChanSpec EWD998Live,refinement other,no,13,"Action property line 138, col 17 to line 138, col 29 of module EWD998Chan is violated.","Action property line 138, col 17 to line 138, col 29 of module EWD998Chan is violated."
+glowingRaccoon,product.cfg,accion_refinamiento,stagesSpec primerDepleted,refinement other,no,13,"Action property line 82, col 12 to line 82, col 24 of module stages is violated.","Action property line 82, col 12 to line 82, col 24 of module stages is violated."
+glowingRaccoon,stages.cfg,accion_refinamiento,cleanSpec primerDepleted,refinement other,no,13,"Action property line 82, col 12 to line 82, col 24 of module clean is violated.","Action property line 82, col 12 to line 82, col 24 of module clean is violated."
+locks_auxiliary_vars,Peterson.cfg,accion_refinamiento,LSpec,refinement,yes,13,"Action property line 67, col 17 to line 67, col 29 of module Lock is violated.","Action property line 67, col 17 to line 67, col 29 of module Lock is violated."
+nbacg_guer01,nbacg_guer01.cfg,vivacidad,AgrrLtl AbortValidityLtl CommitValidityLtl TerminationLtl,state state state liveness,no,13,Temporal property AbortValidityLtl was violated.,Temporal property CommitValidityLtl was violated.
+tcp,MCtcp.cfg,vivacidad,Prop,liveness,yes,0,,Temporal property Prop was violated.

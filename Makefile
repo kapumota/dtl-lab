@@ -96,3 +96,7 @@ clean:
 	find . -type f -name "*.jar" -delete
 	find . -type f -name "*.war" -delete
 	find . -type f -name "*.ear" -delete
+
+.PHONY: paper1-all
+paper1-all:
+	$(MAKE) -C scripts/research/paper1/postfreeze paper1-all

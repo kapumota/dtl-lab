@@ -1,0 +1,90 @@
+%% Software Quality Journal (Springer Nature). Plantilla sn-jnl.
+%% Software Quality Journal requires author-year references and alphabetic bibliography.
+%% Compile only with Springer Nature's official sn-jnl.cls and sn-basic.bst.
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+%% \path pertenece a TikZ. Los nombres de archivo usan \fpath.
+\newcommand{\fpath}[1]{\nolinkurl{#1}}
+%% Respaldo para versiones de sn-jnl cuyo .bst usa \doiurl y \burl sin definirlos.
+\providecommand{\doiurl}[1]{\nolinkurl{#1}}
+\providecommand{\burl}[1]{\url{#1}}
+
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\begin{document}
+
+\title[Auditing Layered Verification Evidence]{Auditing What Layered Verification Evidence Supports: A Claim-by-Claim Study of a Cross-Shard Commit Implementation}
+
+\author*[1]{\fnm{César Jesús} \sur{Lara Avila}}\email{claraa@uni.edu.pe}
+
+\affil*[1]{\orgdiv{Facultad de Ciencias, Ciencia de la Computación}, \orgname{Universidad Nacional de Ingeniería}, \orgaddress{\city{Lima}, \country{Peru}}}
+
+\abstract{Verification campaigns often report that every check passed. Whether those
+checks support the claims they are cited for is rarely examined. We audit a frozen
+campaign of 1,272 tasks on a Java cross-shard commit protocol, covering TLA+ and
+Alloy model checking, formal mutants, trace replay and cost. Its completed checks all
+gave the expected result. The audit finds four kinds of gap behind that result: a
+mutant recorded against a property that was never checked; 20 vacuous checks and 40
+that never reached the abort branch; two ownership defects that passed every earlier
+Java test; and a rollback in the implementation that the later model rejects. Reruns
+with explicit targets, reachability witnesses and symmetry reduction close the first
+two gaps. The last one cannot be closed by more checking. Adding the rollback to the
+model creates no new reachable state, so no state invariant can detect it, while a
+property over transitions does. In an exploratory probe of 86 public TLA+
+configurations, 39 declare no property able to detect a comparable change, and 16 of
+22 detections in configurations that rely on liveness disappear when the change
+happens once. We derive four questions to ask before citing a passed check: which
+property ran, whether the case was reached, whether the input could reveal a
+difference, and whether a property of that kind could see the failure.}
+
+\keywords{cross-shard transactions, formal verification, model checking, mutation analysis, trace conformance, claim--evidence audit}
+
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-background-related-work}
+\input{sections/03-cross-shard-model}
+\input{sections/04-research-methodology}
+\input{sections/05-campaign-results}
+\input{sections/06-audit}
+\input{sections/06b-public-specs}
+\input{sections/07-discussion}
+\input{sections/08-threats-to-validity}
+\input{sections/09-reproducibility-artifact}
+\input{sections/10-conclusions}
+
+\backmatter
+
+\bmhead{Data availability}
+The version-specific research artifact is publicly archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.24516596}. The dataset provides the
+preserved V1 reproduction bundle, separate G3-v1 and G3-v2 Java-mutation
+evidence, source snapshots, \fpath{README_ARTIFACT.md}, and
+\fpath{SHA256SUMS.txt}. Section~\ref{subsec:artifact-access} identifies the
+source revisions and relevant paths. The source repository is available at
+\url{https://github.com/kapumota/dtl-lab}. The original execution logs of the
+distinct V2.2 matrix of 52 cases are not included in the deposit. The post-freeze checks and the
+exploratory probe (Table~\ref{tab:artifact-map}) are not part of that deposit.
+
+%% STOP: the following declarations require truthful author confirmation.
+%% They are deliberately printed as pending; do NOT submit with these placeholders.
+\bmhead{Statements and Declarations}
+\noindent\textbf{Funding:} [AUTHOR TO CONFIRM: identify grants or state no specific funding.]\par
+\noindent\textbf{Competing interests:} [AUTHOR TO CONFIRM: declare all relevant financial and nonfinancial interests, or their absence.]\par
+\noindent\textbf{Author contributions:} [AUTHOR TO CONFIRM: describe each author's actual contributions.]\par
+\noindent\textbf{Use of generative AI:} [AUTHOR TO CONFIRM: a generative AI assistant was used in the post-freeze audit, in writing and running the scripts of the exploratory probe, and in restructuring and drafting this manuscript. State the tool, its extent and the human verification, as the journal policy requires.]\par
+\noindent\textbf{Ethics:} [AUTHOR TO CONFIRM: explain whether ethical approval is not applicable to the software-only study.]
+
+\bibliography{references,references-extra}
+
+\end{document}

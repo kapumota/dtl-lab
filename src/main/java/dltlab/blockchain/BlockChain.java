@@ -10,9 +10,11 @@ import dltlab.transaction.UTXOPool;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Mantiene una blockchain con forks y UTXO pool asociado a cada bloque reciente. */
 public class BlockChain {
@@ -21,19 +23,16 @@ public class BlockChain {
     private final Map<String, BlockNode> nodes = new LinkedHashMap<>();
     private final TransactionMempool transactionPool = new TransactionMempool();
     private BlockNode maxHeightNode;
-    private long creationCounter = 0L;
 
     private static class BlockNode {
         private final Block block;
         private final int height;
         private final UTXOPool utxoPool;
-        private final long order;
 
-        private BlockNode(Block block, int height, UTXOPool utxoPool, long order) {
+        private BlockNode(Block block, int height, UTXOPool utxoPool) {
             this.block = block;
             this.height = height;
             this.utxoPool = utxoPool;
-            this.order = order;
         }
     }
 
@@ -46,7 +45,7 @@ public class BlockChain {
         }
         UTXOPool pool = new UTXOPool();
         addCoinbaseToPool(genesisBlock, pool);
-        BlockNode genesis = new BlockNode(genesisBlock, 1, pool, creationCounter++);
+        BlockNode genesis = new BlockNode(genesisBlock, 1, pool);
         nodes.put(Hashing.hex(genesisBlock.getHash()), genesis);
         maxHeightNode = genesis;
     }
@@ -94,21 +93,52 @@ public class BlockChain {
 
         UTXOPool newPool = validator.getUtxoPool();
         addCoinbaseToPool(block, newPool);
-        BlockNode node = new BlockNode(block, newHeight, newPool, creationCounter++);
+        BlockNode node = new BlockNode(block, newHeight, newPool);
         nodes.put(blockId, node);
 
-        for (Transaction tx : block.getTransactions()) {
-            transactionPool.remove(tx);
-        }
-
+        // A igual altura se conserva el bloque mas antiguo. Un bloque lateral no altera la mempool.
         if (newHeight > maxHeightNode.height) {
+            BlockNode previousTip = maxHeightNode;
             maxHeightNode = node;
+            updateTransactionPool(previousTip, node);
             pruneOldBlocks();
-        } else if (newHeight == maxHeightNode.height && node.order < maxHeightNode.order) {
-            // En la practica no ocurre porque order crece, pero deja explicita la regla de "mas antiguo".
-            maxHeightNode = node;
         }
         return true;
+    }
+
+    /** Devuelve a la mempool lo abandonado por una reorganizacion y retira lo confirmado o en conflicto. */
+    private void updateTransactionPool(BlockNode oldTip, BlockNode newTip) {
+        List<Block> abandoned = new ArrayList<>();
+        List<Block> connected = new ArrayList<>();
+        BlockNode left = oldTip;
+        BlockNode right = newTip;
+        while (left != right && (left != null || right != null)) {
+            if (right == null || (left != null && left.height >= right.height)) {
+                abandoned.add(0, left.block);
+                left = parentOf(left);
+            } else {
+                connected.add(right.block);
+                right = parentOf(right);
+            }
+        }
+        for (Block block : abandoned) {
+            block.getTransactions().forEach(transactionPool::add);
+        }
+        Set<UTXO> spent = new HashSet<>();
+        for (Block block : connected) {
+            for (Transaction tx : block.getTransactions()) {
+                transactionPool.remove(tx);
+                for (Transaction.Input input : tx.getInputs()) {
+                    spent.add(new UTXO(input.getPreviousTxHash(), input.getOutputIndex()));
+                }
+            }
+        }
+        transactionPool.removeSpending(spent);
+    }
+
+    private BlockNode parentOf(BlockNode node) {
+        byte[] parentHash = node.block.getPreviousBlockHash();
+        return parentHash == null ? null : nodes.get(Hashing.hex(parentHash));
     }
 
     public void addTransaction(Transaction tx) {

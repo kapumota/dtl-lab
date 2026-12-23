@@ -1,0 +1,8 @@
+property,alloy_small,alloy_medium,alloy_large,tlc_small,tlc_medium,tlc_large
+NoReceiptReplay,10/10,10/10,10/10,10/10,10/10,0/10 TO10
+DestinationCreditRequiresValidReceipt,10/10,10/10,10/10,10/10,10/10,0/10 TO10
+DecisionConsistency,10/10,10/10,10/10,10/10,10/10,0/10 TO10
+NoValueLossAtTermination,10/10,10/10,10/10,10/10,10/10,0/10 TO10
+TerminalStateIrreversibility,10/10,10/10,10/10,10/10,10/10,0/10 TO10
+EventuallyReleasedAfterTimeout,10/10,10/10,10/10,10/10,10/10,0/10 TO10
+QuorumRequired,10/10,10/10,10/10,10/10,10/10,0/10 TO10

@@ -61,6 +61,7 @@ def main() -> int:
     parser.add_argument("--time-log", required=True, type=Path)
     parser.add_argument("--exit-code", required=True, type=int)
     parser.add_argument("--expect", choices=("success", "failure"), required=True)
+    parser.add_argument("--expected-property", default="")
     parser.add_argument("--rows", required=True, type=Path)
     parser.add_argument("--summary", required=True, type=Path)
     args = parser.parse_args()
@@ -108,7 +109,11 @@ def main() -> int:
 
     report_present = bool(tool_version and invariants and (states_match or violation_match))
     actual_success = args.exit_code == 0 and no_error and violated_property is None
-    expectation_met = actual_success if args.expect == "success" else not actual_success
+    # Un error de sintaxis, de memoria o de configuracion no demuestra que el mutante fue detectado.
+    # Se exige el codigo 12 de TLC y una invariante declarada en la configuracion.
+    counterexample = args.exit_code == 12 and violated_property in invariants
+    target_met = not args.expected_property or violated_property == args.expected_property
+    expectation_met = actual_success if args.expect == "success" else counterexample and target_met
 
     if args.expect == "success":
         metrics_complete = all(
@@ -162,6 +167,7 @@ def main() -> int:
         "config": str(args.config),
         "expected_outcome": args.expect,
         "actual_outcome": "success" if actual_success else "failure",
+        "expected_property": args.expected_property or None,
         "expectation_met": expectation_met,
         "report_present": report_present,
         "metrics_complete": metrics_complete,

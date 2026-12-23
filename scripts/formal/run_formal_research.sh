@@ -38,9 +38,10 @@ runTla() {
   local spec_path="$3"
   local config_path="$4"
   local expectation="$5"
+  local expected_property="${6:-}"
 
   bash "$ROOT_DIR/scripts/formal/run_tlc.sh" \
-    "$run_id" "$kind" "$spec_path" "$config_path" "$expectation"
+    "$run_id" "$kind" "$spec_path" "$config_path" "$expectation" "$expected_property"
 }
 
 runAlloy() {
@@ -82,7 +83,8 @@ if [[ -z "$tlc_reported_version" ]]; then
   exit 1
 fi
 
-alloy_reported_version="$(java -jar "$ALLOY_JAR" version --full 2>&1 | head -n 1)"
+# La JVM puede anteponer avisos como "Picked up _JAVA_OPTIONS".
+alloy_reported_version="$(java -jar "$ALLOY_JAR" version --full 2>&1 | grep -Em1 "^${ALLOY_VERSION}([.-]|$)" || true)"
 if [[ -z "$alloy_reported_version" ]] || ! grep -Eq "^${ALLOY_VERSION}([.-]|$)" <<<"$alloy_reported_version"; then
   echo "No se pudo identificar la version de Alloy." >&2
   exit 1
@@ -104,7 +106,7 @@ cat > "$RESULT_DIR/mutant_matrix.csv" <<'CSV'
 tool,run_id,mutant,property,spec,config
 TLC,tla-mutant-no-replay,NoReplayProtection,NoReceiptReplay,specs/tla/mutants/NoReplayProtection.tla,specs/tla/configs/mutants/no-replay-protection.cfg
 TLC,tla-mutant-credit-before-receipt,CreditBeforeReceipt,DestinationCreditRequiresValidReceipt,specs/tla/mutants/CreditBeforeReceipt.tla,specs/tla/configs/mutants/credit-before-receipt.cfg
-TLC,tla-mutant-commit-after-abort,CommitAfterAbort,DecisionConsistency,specs/tla/mutants/CommitAfterAbort.tla,specs/tla/configs/mutants/commit-after-abort.cfg
+TLC,tla-mutant-commit-after-abort,CommitAfterAbort,TerminalStateIrreversibility,specs/tla/mutants/CommitAfterAbort.tla,specs/tla/configs/mutants/commit-after-abort.cfg
 TLC,tla-mutant-timeout-without-release,TimeoutWithoutRelease,EventuallyReleasedAfterTimeout,specs/tla/mutants/TimeoutWithoutRelease.tla,specs/tla/configs/mutants/timeout-without-release.cfg
 TLC,tla-mutant-quorum-bypass,QuorumBypass,QuorumRequired,specs/tla/mutants/QuorumBypass.tla,specs/tla/configs/mutants/quorum-bypass.cfg
 Alloy,alloy-mutant-no-replay,NoReplayProtection,NoReceiptReplay,specs/alloy/mutants/NoReplayProtection.als,
@@ -185,19 +187,19 @@ runTla "tla-valid-timeout-race" "valid" "$TLA_SPEC" \
 
 runTla "tla-mutant-no-replay" "mutant" \
   "$TLA_MUTANT_DIR/NoReplayProtection.tla" \
-  "$TLA_CONFIG_DIR/mutants/no-replay-protection.cfg" "failure"
+  "$TLA_CONFIG_DIR/mutants/no-replay-protection.cfg" "failure" "NoReceiptReplay"
 runTla "tla-mutant-credit-before-receipt" "mutant" \
   "$TLA_MUTANT_DIR/CreditBeforeReceipt.tla" \
-  "$TLA_CONFIG_DIR/mutants/credit-before-receipt.cfg" "failure"
+  "$TLA_CONFIG_DIR/mutants/credit-before-receipt.cfg" "failure" "DestinationCreditRequiresValidReceipt"
 runTla "tla-mutant-commit-after-abort" "mutant" \
   "$TLA_MUTANT_DIR/CommitAfterAbort.tla" \
-  "$TLA_CONFIG_DIR/mutants/commit-after-abort.cfg" "failure"
+  "$TLA_CONFIG_DIR/mutants/commit-after-abort.cfg" "failure" "TerminalStateIrreversibility"
 runTla "tla-mutant-timeout-without-release" "mutant" \
   "$TLA_MUTANT_DIR/TimeoutWithoutRelease.tla" \
-  "$TLA_CONFIG_DIR/mutants/timeout-without-release.cfg" "failure"
+  "$TLA_CONFIG_DIR/mutants/timeout-without-release.cfg" "failure" "EventuallyReleasedAfterTimeout"
 runTla "tla-mutant-quorum-bypass" "mutant" \
   "$TLA_MUTANT_DIR/QuorumBypass.tla" \
-  "$TLA_CONFIG_DIR/mutants/quorum-bypass.cfg" "failure"
+  "$TLA_CONFIG_DIR/mutants/quorum-bypass.cfg" "failure" "QuorumRequired"
 
 runAlloy "alloy-valid-multisession" "valid" "$ALLOY_SPEC" "success" ""
 runAlloy "alloy-mutant-no-replay" "mutant" \

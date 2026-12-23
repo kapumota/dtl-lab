@@ -1,0 +1,71 @@
+\section{Threats to Validity and Scope}
+\label{sec:threats-validity}
+
+This section collects the limits of the study. They apply to every result above.
+
+\subsection{What is not claimed}
+\label{sec:claim-limits}
+
+All model-checking results hold for the stated finite bounds. We prove no
+unbounded property, no refinement between Java and either model, and no liveness.
+V1 has a single status per transfer and cannot express shards that decide or fail
+independently, and Java runs in one process with an in-memory journal. The study
+therefore says nothing about atomic commit among independent nodes, recovery after
+a crash, Byzantine behavior, or any production blockchain. The mismatch of
+Section~\ref{subsec:rollback-extension} does not exclude a coarser refinement that
+hides the intermediate debit.
+
+\subsection{Construct validity}
+\label{subsec:construct-validity}
+
+The mutants of RQ2 and G3-v1 were written by hand, most of them by removing one
+guard or one restoration step. They show sensitivity to those changes and do not
+represent natural faults~\citep{just2014mutants}. In G3-v1 the tests differ in
+fixtures and share instrumentation, so the failure counts do not rank detectors.
+Replay checks a projection: approval counts become canonical identities, and some
+network events become stuttering steps. The thirteen witnesses were chosen by
+hand. They rule out vacuity of the listed antecedents and not other forms of
+inadequacy. The Alloy witnesses were run at one scope.
+
+In the public-specification probe, the classification of properties relies on a
+heuristic, checked by hand only for the cases that the heuristic left open. The
+reset is a coarse substitute for a rollback and discards more than a real
+compensation would.
+
+\subsection{Internal validity}
+\label{subsec:internal-validity}
+
+The audit was designed after the results were known, by the author of the system
+and of the campaign. It may have missed gaps that another reader would find, and
+the statuses in Table~\ref{tab:claim-evidence-ledger} have not been assigned by a
+second evaluator. We reduced this risk by tying each correction to a check whose
+outcome could have contradicted us. The single-reset variant and the controls of
+Section~\ref{sec:public-specs} were added after seeing the first results of the
+probe, and that section reports the failed runs that preceded them. The variant that
+undoes one step was added later still, while building the instrument of a follow-up
+study.
+
+The equality of reachable sets in Section~\ref{subsec:rollback-extension} was
+established for one configuration and one way of writing the restoration. Symmetry
+reduction relies on the interchangeability of model values. The control at the
+medium bounds supports this assumption and does not prove the implementation of
+the reduction.
+
+Cost was measured on one host. The large TLC profile is censored, so medians of
+completed runs understate the cost of the whole design.
+
+\subsection{External validity}
+\label{subsec:external-validity}
+
+The first three gaps were observed in one system, a research simulator. We do not
+know how often they occur elsewhere, and the probe suggests that unreached
+antecedents are uncommon in public examples. The fourth question was tried on 86 public
+configurations, which are not a random sample: they are mostly teaching examples,
+77 of the 163 eligible configurations were excluded, and configurations from one
+directory are related. The proportions describe this subset. A confirmatory study
+would need a protocol fixed in advance, the excluded configurations, industrial
+specifications, and an independent classification of the properties.
+
+The reproduction of Section~\ref{sec:reproducibility-artifact} used another
+account on the same host. It is not an independent
+replication~\citep{shull2008replications}.

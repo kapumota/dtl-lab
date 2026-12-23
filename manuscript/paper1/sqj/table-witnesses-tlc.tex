@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{TLC reachability witnesses by profile (post-freeze). R: a counterexample to the negated predicate was found, so the predicate is reachable. U: TLC finished without error, so it is unreachable. V1-S and V1-M are the exact RQ1 TLC small and medium profiles, with timeouts disabled and no delayed copies. RQ4-T is the exact RQ4 timeout profile. S-TO is V1-S with timeouts enabled (counterfactual). The large profile was not run.}
+\label{tab:witnesses}
+\begin{tabular}{llp{5.4cm}cccc}
+\toprule
+Id & Prop. & Predicate & V1-S & V1-M & RQ4-T & S-TO \\
+\midrule
+W01 & P1 & receipt consumed once & R & R & R & R \\
+W02 & P1 & second ready copy pending after consumption & U & R & R & U \\
+W03 & P2 & destination credited & R & R & R & R \\
+W04 & P3 & transfer committed & R & R & R & R \\
+W05 & P4 & transfer aborted & U & U & R & R \\
+W06 & P5 & committed with quorum & R & R & R & R \\
+W07 & P5 & prepared, credited, one vote below quorum & R & R & R & R \\
+W08 & P6 & committed with credit & R & R & R & R \\
+W09 & P6 & aborted with release & U & U & R & R \\
+W10 & P7 & terminal decision Committed & R & R & R & R \\
+W11 & P7 & terminal decision Aborted & U & U & R & R \\
+W12 & conc. & one session decided, another locked & U & R & R & U \\
+W13 & delay & delayed receipt released & U & U & R & U \\
+\bottomrule
+\end{tabular}
+\end{table}

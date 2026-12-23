@@ -69,6 +69,10 @@ El perfil científico ejecuta seis configuraciones válidas TLA+, cinco mutantes
 | `TimeoutWithoutRelease` | `EventuallyReleasedAfterTimeout` |
 | `QuorumBypass` | `QuorumRequired` |
 
+En TLC la ejecucion solo cuenta como deteccion si el proceso termina con codigo 12 y nombra la propiedad objetivo. Antes de diciembre de 2026 bastaba cualquier fallo del proceso.
+
+**Errata de la campaña V1.** `experiments/paper1/cases.json` asigna `DecisionConsistency` a `CommitAfterAbort` en TLC, pero la configuracion ejecutada solo comprueba `TerminalStateIrreversibility`. Las cinco configuraciones TLC usan dos shards, una transferencia y dos validadores, no el perfil medium. La matriz posterior de 70 celdas confirma la deteccion por ambas propiedades y en ambos tamaños. Ver `research/paper1/AUDITORIA_2026-12-15.md`.
+
 Un mutante Alloy solo cumple su expectativa cuando la propiedad objetivo aparece entre las propiedades violadas. Otras violaciones se registran como evidencia adicional y no sustituyen al objetivo.
 
 #### Resultados estructurados
@@ -90,7 +94,7 @@ El manifiesto distingue `source_commit`, `checked_out_commit` y `source_ref`. Es
 
 #### Relación con Java
 
-Los modelos representan el protocolo abstracto. No demuestran por sí solos conformidad con la implementación Java. La exportación de trazas, la función de abstracción y el checker corresponden a la Fase 7.
+Los modelos representan el protocolo abstracto. No demuestran por sí solos conformidad con la implementación Java. La conformidad se comprueba con `make conformance-research`, que exporta trazas Java, las proyecta y las reproduce en TLC.
 
 #### Limitación
 

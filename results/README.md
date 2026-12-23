@@ -1,28 +1,19 @@
 ### Resultados de investigación
 
-#### Propósito
+Este directorio recibe salidas generadas. Git solo conserva los README, por lo que un clon nuevo no contiene resultados.
 
-Este directorio almacenará resultados científicos del Paper 1 o instrucciones para regenerarlos.
+| Ruta | Se genera con |
+|---|---|
+| `formal/` | `make formal-research` |
+| `conformance/` | `make conformance-research` |
+| `traces/` | `make trace-export` |
+| `experiments/` | `make experiment-scientific-smoke` o `make experiment-matrix` |
 
-La Fase 0 no incorpora resultados experimentales. No se deben presentar tablas vacías como evidencia obtenida.
-
-#### Diferencia con `reports`
-
-- `reports/` contiene salidas operativas de demos, seguridad y validación del software existente.
-- `results/` contendrá evidencia científica asociada a configuraciones, herramientas y commits identificables.
-
-#### Estructura prevista
-
-- `formal/raw/`: logs originales de TLC y Alloy.
-- `formal/processed/`: CSV y resúmenes generados por scripts.
-- `formal/counterexamples/`: contraejemplos versionados.
-- `formal/traces/`: trazas Java usadas en conformidad.
-- `formal/tables/`: tablas derivadas para el manuscrito.
+Los resultados definitivos de la campaña V1 están en [Zenodo](https://doi.org/10.5281/zenodo.24516596), con su manifiesto SHA-256. `reports/` es distinto y contiene salidas de las demostraciones.
 
 #### Reglas
 
-- Conservar los datos raw.
-- Generar resultados procesados mediante scripts.
+- Conservar los datos crudos y generar los derivados con scripts.
 - Registrar hashes, versiones y configuración.
-- No editar manualmente cifras destinadas al paper.
-- Diferenciar claramente resultados piloto de resultados definitivos.
+- No editar cifras a mano.
+- Separar los resultados piloto y los posteriores a la campaña de los definitivos.

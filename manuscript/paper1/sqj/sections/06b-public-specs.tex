@@ -1,0 +1,101 @@
+\section{Beyond One System: An Exploratory Probe}
+\label{sec:public-specs}
+
+The gap of Section~\ref{subsec:rollback-extension} could be peculiar to our models.
+Question A3 asks how often public TLA+ specifications, written by others, declare
+a property able to notice an analogous change. This probe was made after all other
+results were known. Its rules were written down before the first run and amended
+twice, after two runs that failed for technical reasons and gave no verdicts. We
+treat it as exploratory.
+
+\paragraph{Procedure.}
+The corpus is the public collection of TLA+ examples~\citep{tlaplus2026examples} at
+a fixed commit. We selected the configurations whose manifest declares an
+exhaustive search with a successful result. To each specification we added one
+\emph{reset} action that moves from any state to any initial state, and left its
+fairness conditions, constants and declared properties unchanged. The reset is a
+simple relative of a rollback: it discards effects that the model had treated as
+done. Every initial state is reachable, so Observation 1 applies and the reset
+adds no state. We then ran TLC once with the reset always enabled and, for the
+mutants detected, once more with the reset limited to a single occurrence.
+Properties were classified as state, action or refinement, or liveness by a
+textual heuristic, and we inspected by hand the cases it left open.
+
+\paragraph{Selection.}
+Of 163 configurations, 86 from 40 specification directories were usable. The
+others were excluded because the manifest reports more than 20 seconds (36), our
+instrument does not support the form of the specification (16), a library module
+was missing in our environment (14), the model has more than 500 initial states
+(7), the original configuration failed in our environment (3), or a random
+constant makes two runs incomparable (1).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Detection of an added reset by the properties that each public
+configuration declares. Rows are exclusive, and the first applicable row from the
+top is used.}
+\label{tab:public-specs}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Properties declared & Configurations & Any number of resets & One reset \\
+\midrule
+At least one action or refinement property & 20 & 19 & 19 \\
+Liveness, no action or refinement property$^{a}$ & 27 & 22 & 6 \\
+State invariants only & 36 & 0 & 0 \\
+None & 3 & 0 & 0 \\
+\midrule
+Total & 86 & 41 & 25 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+$^{a}$ Some of these configurations also declare temporal safety properties.
+\end{table}
+
+\paragraph{Results.}
+Table~\ref{tab:public-specs} gives the outcome. The zero for configurations with
+only state invariants is a consequence of Observation 1 and not an empirical
+finding. What the corpus adds is frequency: 39 of the 86 configurations (45\%)
+declare no property that could detect the reset. Liveness properties look
+protective at first, with 22 detections in 27 configurations. Sixteen of these
+disappear when the reset occurs once, so they relied on a system that resets
+repeatedly. Of the six that remain, three come from response properties, which
+notice that a pending request was lost. The other three come from safety properties
+declared next to the liveness ones: two state that a terminated computation stays
+terminated, and one constrains the future of an initial condition. Action and
+refinement properties keep all their detections. The one miss is a property that states the conservation of a
+quantity, which a reset also conserves. By directory, 24 of 40 detect the
+unlimited reset in at least one configuration, and 14 detect the single reset.
+
+\paragraph{Controls.}
+A survivor would mean little if the reset had never happened. We checked the 45
+surviving mutants for a reset step that does not start in an initial state. It
+occurs in 44. The exception is a clock in which every state is initial. In the
+single-reset variant, each survivor has exactly twice the states of the original,
+as expected when a reset is possible everywhere.
+
+\paragraph{A more faithful change.}
+A reset discards a whole run, while the Java rollback undoes one effect. We
+therefore repeated the probe on the same 86 configurations with an action that
+returns the system once to the state before its last change. This action keeps the
+choices made in the initial state, and Observation 1 applies to it as well. It is
+detected in 23 configurations, against 25 for the single reset, and in 12 of the 40
+directories. With any number of undone steps, 43 configurations detect it. The same
+pattern therefore appears with a change closer to the one in
+Section~\ref{subsec:rollback-extension}.
+
+The same run also applied our second question. Among the 33 configurations whose
+invariants contain an implication, only one has an antecedent that is never reached.
+In this collection, the gap of Section~\ref{subsec:witnesses} is rare.
+
+\paragraph{Reading the result.}
+A missed reset is not a defect of a specification. In 30 of the 86 configurations
+the original model already contains some step from another state back to an initial
+one, which may be intended. Without those 30, the counts are 25 and 13 detections
+in 56. The collection is largely didactic, and many examples illustrate a single
+idea. A reset may also choose an initial state different from the one in which the
+run began, for example another topology, which makes it easier to detect than a
+faithful rollback, although undoing one step gave similar counts. The probe supports a limited statement: outside our own
+models, it is also common for a specification to pass all its checks while
+declaring nothing that constrains a return to an earlier state.

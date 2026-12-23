@@ -1,0 +1,108 @@
+\section{Background and Related Work}
+\label{sec:background-related-work}
+
+\subsection{What a successful check leaves open}
+\label{subsec:related-vacuity}
+
+A formula can hold vacuously because its antecedent is never reached. Beer et
+al.\ detect vacuity for ACTL formulas~\citep{beer1997vacuity}, and Kupferman and
+Vardi extend the analysis and the use of witnesses~\citep{kupferman2003vacuity}.
+Mutation offers a second view: Cordy et al.\ mutate models to assess and
+strengthen specifications~\citep{cordy2023mutation}. Its scores depend on the
+chosen catalogue and on equivalent mutants~\citep{jia2011mutation}, and the
+relation between mutants and real faults needs its own
+evidence~\citep{just2014mutants}. A third limit comes from the kind of property.
+State invariants and action properties observe different things, a distinction
+explained for TLA+ practitioners by Wayne~\citep{wayne2021action}. We use
+all three ideas as instruments of the audit.
+
+\subsection{Studies of verification evidence}
+\label{subsec:related-evidence}
+
+Fonseca et al.\ analyzed three formally verified distributed systems, found 16
+bugs, and traced them to assumptions at the boundary with unverified
+components~\citep{fonseca2017verified}. Davis et al.\ report that trace checking
+was impractical for the MongoDB server against a highly abstract specification,
+while test generation worked for a second product~\citep{davis2020extreme}. Both
+studies cover several systems built by other groups and have stronger external
+validity than ours. They locate problems in the systems or in the method. We
+locate them in the evidence of a campaign that reported success.
+
+Two recent preprints are closer. Canedo shows that a test oracle can be
+non-vacuous and still unable to fail when its expected value comes from the code
+under test~\citep{canedo2026oracles}. Hill deletes refusal statements from an
+evidence verifier and measures how many deletions its tests
+notice~\citep{hill2026forge}. Each concerns one kind of weakness in one system.
+Our case shows four kinds in the same campaign, including a recorded target that
+was not the property checked. Assurance-case research supplies a vocabulary: a
+defeater is a reason to doubt that evidence supports a
+claim~\citep{bloomfield2024defeaters}. The gaps in Table~\ref{tab:gaps} can be
+read as defeaters, although we do not build a complete assurance case.
+
+\subsection{Connecting models and implementations}
+\label{subsec:related-conformance}
+
+Schultz and Demirbas model MongoDB distributed transactions in TLA+ and generate
+tests that run against the WiredTiger storage engine~\citep{schultz2025mongodb}.
+Cirstea et al.\ reduce validation of Java traces against TLA+ to constrained
+model checking and discuss traces whose grain of atomicity differs from that of
+the specification~\citep{cirstea2025traces}. We could not obtain the final text of
+a later journal version~\citep{cirstea2026sosym}, so our comparison does not cover
+results added there. TraceLink and
+OmniLink automate the link between distributed implementations and TLA+
+designs~\citep{hackett2025tracelink,hackett2026omnilink}, and smart casual
+verification integrates trace validation into the development of
+CCF~\citep{howard2025ccf}. Other work drives implementations from models, through
+systematic tests~\citep{wang2023mocket,gao2025imocket}, generated
+monitors~\citep{foo2023choreographic}, guided fuzzing~\citep{gulcan2025modelfuzz},
+executable reference models~\citep{bornholt2021s3}, specifications of several
+grains~\citep{ouyang2025multigrained}, or a deterministic blockchain
+simulator~\citep{drobnjakovic2025blockchains}. Pick et al.\ check the
+observational consistency of transaction histories~\citep{pick2025observational},
+and Konnov et al.\ combine TLA+, SMT and Alloy encodings with injected bugs for an
+Ethereum protocol~\citep{konnov2025ethereum}. Combining model checking, mutation
+and trace replay is therefore established practice. These studies ask whether a
+system conforms to a model. We ask what a reader may conclude once such a
+combination has reported success. Table~\ref{tab:closest-comparators} states the
+difference study by study.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Closest studies, what they establish, and what this paper adds. The
+comparison is based on the publications and not on a joint experiment.}
+\label{tab:closest-comparators}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.35\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Study & Establishes & Not its question, examined here \\
+\midrule
+\citet{fonseca2017verified} & Bugs in verified systems come from
+unverified assumptions & Whether a given campaign's passed checks exercised their
+own cases \\
+\citet{schultz2025mongodb} & Model and implementation tests for
+a production transaction protocol & What remains unsupported after such layers agree \\
+\citet{cirstea2025traces} & Trace validation, with remedies for
+different grains of atomicity & A mismatch that composition of model actions cannot
+remedy \\
+\citet{cordy2023mutation} & Mutants strengthen a property suite & A
+perfect score with a wrong recorded target \\
+\citet{canedo2026oracles} & Non-vacuous oracles that cannot fail & Other
+gaps in the same campaign, and a property class that cannot see a behavior \\
+\citet{hill2026forge} & Untested refusals in an evidence verifier & Effects on
+the claims of a completed campaign \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-shard commit}
+\label{subsec:related-cross-shard}
+
+Atomic commit across shards is a central problem of sharded ledgers. Chainspace
+introduced a Byzantine commit protocol for objects that span
+shards~\citep{albassam2018chainspace}, and OmniLedger a client-driven protocol
+based on proofs of acceptance or rejection~\citep{kokoriskogias2018omniledger}.
+Later systems reduce conflicts by deterministic ordering~\citep{hong2023prophet},
+add leader accountability~\citep{du2024cslap}, or use trusted
+hardware~\citep{qi2024lightcross}. Commit across independently failing nodes has
+its own formal treatment~\citep{gray2006transactioncommit}. Our protocol is a
+subject for the audit and makes no claim to improve on these systems.

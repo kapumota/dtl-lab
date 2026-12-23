@@ -1,0 +1,77 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the audit adds to the campaign}
+\label{subsec:discussion-triangulation}
+
+The campaign had several safeguards that are often recommended: a frozen plan,
+separate warm-ups, two formal tools, mutants with designated targets, negative
+traces with expected diagnostics, retained timeouts, and a reproduction from a
+separate account. These safeguards worked for what they address. None of them
+addresses the relation between a verdict and the claim it is cited for. The frozen
+plan recorded the wrong target and thereby preserved the error. The second tool
+agreed on P1 for a reason unrelated to the replay guard. The reproduction matched
+every hash, including those of the mislabeled records.
+
+The layers are complementary in scope but not cumulative in strength. Replay does
+not make up for a vacuous check, and a mutation score does not make up for a
+missing kind of property. Adding a layer adds a question with its own four gaps.
+
+The gaps also differ in what it takes to close them. The wrong target and the
+unreached cases were closed with reruns of minutes, without changing the models.
+The undiscriminating input needed one new test. The unobservable behavior could
+not be closed by any amount of additional checking with the existing properties,
+because they are of the wrong kind. It required a decision about the design: is a
+debit final before the session commits?
+
+\subsection{Four questions for a passed check}
+\label{subsec:checklist}
+
+We suggest asking the following questions before a verification result is cited in
+support of a claim. They are the steps that exposed the gaps in this case, stated
+so that others can apply them. They have not been validated as an instrument.
+
+\begin{enumerate}
+\item \emph{Which property produced this verdict?} Run one property per process.
+Accept a detection only when the tool names the expected property. Derive the
+recorded target from the executed configuration and not from the plan.
+\item \emph{Was the case reached?} For each antecedent, each disjunct and each
+guard that a claim depends on, keep a witness for the exact constants of the
+reported run. Report a property without a witness as vacuous in that profile.
+\item \emph{Could the input have told the difference?} For each claim about the
+implementation, name a wrong outcome and check that the test data make it visible
+to the oracle. Equal owners, equal amounts and single copies are common causes of
+blindness.
+\item \emph{Could a property of this kind see the failure?} If the implementation
+can undo, retry or compensate, add one step to the model that does so and see which
+property fails. If none does, add a property over transitions. State invariants
+cannot help when the added step leads to known states, and liveness may detect only
+the repeated case.
+\end{enumerate}
+
+In this study the first three questions needed only modest computation: 70 short
+TLC runs, 52 TLC and 13 Alloy witnesses, and one Java fixture. The fourth question
+needed knowledge of the implementation. Only someone who knows that the Java code
+restores a debit would think of adding that step.
+
+\subsection{Reporting}
+\label{subsec:reporting}
+
+Two changes in reporting follow. A table of passed checks should mark the checks
+that are vacuous or partial, as Table~\ref{tab:prop-result} does, since a count
+such as ``350 of 350 completed checks'' hides them. And a mutation score should
+come with the matrix of mutants and properties, at the bounds that were executed,
+since only the matrix shows idle or redundant properties and wrong targets.
+
+\subsection{Relation to the closest studies}
+\label{subsec:relation}
+
+Fonseca et al.\ found that verified systems fail at the boundary with unverified
+assumptions~\citep{fonseca2017verified}. Our rollback case is of that family: the
+model assumed that debits are final and nothing in the campaign tested the
+assumption. Canedo's oracles that cannot fail~\citep{canedo2026oracles} correspond
+to our Alloy replay assertion. Hill's result on unnoticed deletions in a
+verifier~\citep{hill2026forge} is close to our result parser, which would have
+accepted a crash as a detection. We read these parallels as signs that the
+hazards are not specific to one project. They do not measure how frequent
+the hazards are.

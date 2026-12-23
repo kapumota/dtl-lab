@@ -1,0 +1,85 @@
+\section{Artifact and Reproduction}
+\label{sec:reproducibility-artifact}
+
+\subsection{Reproduction of the frozen campaign}
+\label{subsec:independent-reproduction}
+
+A reproduction from a separate account, clone and workspace on the same Linux
+host completed its ten predefined gates. It re-executed a representative suite (a
+valid and a mutated configuration for each tool, one valid and one altered trace)
+and regenerated the analysis from the preserved raw results. All 32 analysis files
+matched their reference hashes. A matching hash shows that the analysis was
+rebuilt from the same records. It does not show that the records support the
+claims, which is the subject of this paper.
+
+A later documentary check matched all 1,272 tasks of the archive to the frozen
+plan and to their logs: 1,188 completed and 84 timed out, 14 of them warm-ups.
+
+\subsection{Evidence populations}
+\label{subsec:artifact-two-populations}
+
+The artifact keeps four populations apart. No table in this paper adds counts from
+two of them.
+
+\begin{enumerate}
+\item The frozen campaign \texttt{paper1-q3-v1}, with 1,272 tasks.
+\item The Java mutation study G3-v1, with 110 test runs and 274 files checked by
+hash. A later study, G3-v2, has its own archive and is not used here.
+\item The post-freeze checks of Section~\ref{sec:audit}: witnesses, mutant matrix,
+symmetry profiles and rollback extension.
+\item The exploratory probe of Section~\ref{sec:public-specs}.
+\end{enumerate}
+
+\subsection{Access}
+\label{subsec:artifact-access}
+
+The Zenodo record \url{https://doi.org/10.5281/zenodo.24516596} holds the first
+two populations. For the campaign, open
+\fpath{paper1-q3-v1-reproduction.tar.gz}, verify \fpath{checksums.sha256} and read
+\fpath{bundle-manifest.json}. Each task has its own \fpath{result.json} and logs
+under \fpath{raw/}, and \fpath{reference/derived/task-results.csv} links every
+aggregate to its tasks. The experimental baseline is revision
+\nolinkurl{45cb114d61b1df8c605c50700f3cc72d48d157fe}, and the reproduction used
+revision \nolinkurl{6cd88c377afd23fee4998882f91142d71e7d963e}. For
+Table~\ref{tab:g3-full}, open
+\fpath{DTL_G3V1_EVIDENCIA_ADICIONAL_WORK_20261124.tar.gz}, whose source revision is
+\nolinkurl{e4422ae483ab0eb4c0af48bbb58be1c49c8cf816}. Its test matrix is
+\fpath{matriz_detector_mutante.csv}, and each mutant directory holds the applied
+change and the logs.
+
+\label{subsec:witness-artifact}
+The third and fourth populations postdate that deposit and are in the source
+repository. Table~\ref{tab:artifact-map} gives their locations. The third can be
+repeated with JDK~17 and the pinned TLC~1.7.4 archive. On 15 December 2026 the 52
+TLC and 13 Alloy witnesses were repeated with the same outcomes. That run used the
+Alloy 6.2.0 file published on GitHub, whose hash differs from that of the Maven
+Central file pinned for the campaign.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Location of the post-freeze evidence. Scripts are relative to
+\fpath{scripts/research/paper1/}.}
+\label{tab:artifact-map}
+\begin{tabular}{@{}lp{0.60\linewidth}@{}}
+\toprule
+Result & Location \\
+\midrule
+Tables~\ref{tab:prop-result} and~\ref{tab:witnesses} & \fpath{postfreeze/witnesses/} \\
+Table~\ref{tab:kill-matrix} & \fpath{postfreeze/mutant_matrix.py} \\
+Table~\ref{tab:symmetry} & \fpath{specs/tla/postfreeze/} (from the repository root) \\
+Table~\ref{tab:rollback-extension} & \fpath{postfreeze/compensation.py} \\
+Table~\ref{tab:public-specs} & \fpath{exploratory/reset_probe/} \\
+Undoing one step, public specifications & \fpath{confirmatory/validation/} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The V2.2 model and its configurations are in
+\fpath{specs/tla/research/paper1_v2_2/}. The original logs of an earlier 52-case
+matrix over V2.2 are lost. A reconstruction with TLC~1.7.4 matched the published
+outcomes, and no result in this paper depends on the lost logs. The probe used a
+development build of TLC (revision \texttt{7c00e6c}) and the collection at commit
+\nolinkurl{59fd4c8af32d7e4d6787a5547a8955a0e0aa893e}. Its directory contains the
+rules with their amendments, the outcome of each configuration, and the list of
+exclusions.

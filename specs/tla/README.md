@@ -1,53 +1,42 @@
-### Especificacion TLA+ de commit cross-shard
+### Especificaciones TLA+ del commit cross-shard
 
-#### Objetivo
+#### Modelos
 
-Esta carpeta contiene una especificacion TLA+ acotada del protocolo de commit cross-shard usado por DLT-Lab. El objetivo es modelar interleavings de alto nivel que no quedan cubiertos por las pruebas unitarias ni por la verificacion runtime.
+| Modelo | Archivo | Uso |
+|---|---|---|
+| V1 | `CrossShardCommit.tla` | Campaña congelada de 1272 tareas. Un estado global por transferencia |
+| V1 con simetría | `CrossShardCommitLargeSymmetry.tla` | Perfil large posterior a la campaña, en `postfreeze/` |
+| V2.2 | `research/paper1_v2_2/CrossShardCommitV2.tla` | Estado separado de origen, destino y decisión. Archivos congelados con hash |
 
-#### Archivos
+#### Variables de V1
 
-```text
-CrossShardCommit.tla
-CrossShardCommit.cfg
-```
+`status`, `terminalStatus`, `sourceShard`, `targetShard`, `locked`, `receiptOwner`, `receiptUseCount`, `destinationCredit`, `fundsReleased`, `messages` y `votes`.
 
-#### Variables principales
+#### Propiedades de V1
 
-```text
-originDebited
-receiptCreated
-receiptUseCount
-destinationCredited
-fundsReleased
-committed
-aborted
-expired
-```
+`NoReceiptReplay`, `DestinationCreditRequiresValidReceipt`, `DecisionConsistency`, `EventuallyReleasedAfterTimeout`, `QuorumRequired`, `NoValueLossAtTermination` y `TerminalStateIrreversibility`.
 
-#### Invariantes verificadas
+Los nombres `NoDoubleMint`, `NoValueLoss`, `AtomicCommit` y `TimeoutReleasesFunds` son alias de versiones anteriores.
 
-```text
-NoDoubleMint
-NoValueLoss
-NoReceiptReplay
-AtomicCommit
-TimeoutReleasesFunds
-```
+#### Alcance
 
-#### Ejecucion con TLC
+- `Next` incluye `Stutter`, por lo que V1 no detecta deadlocks.
+- V1 no declara equidad. No respalda afirmaciones de terminación.
+- Los perfiles base de RQ1 usan `EnableTimeout = FALSE`. En ellos `Aborted` es inalcanzable y `EventuallyReleasedAfterTimeout` se cumple de forma vacua.
+- Las cinco configuraciones de `configs/mutants/` fijan dos shards, una transferencia y dos validadores.
 
-El script principal detecta automaticamente `tools/tla2tools.jar` o la variable `TLA_TOOLS_JAR`.
+#### Ejecución
 
 ```bash
-bash scripts/run_formal_checks.sh
+bash scripts/formal/install_tla_tools.sh
+make formal-research
 ```
 
-Tambien se puede ejecutar manualmente:
+Para una sola configuración:
 
 ```bash
-java -cp tools/tla2tools.jar tlc2.TLC -config specs/tla/CrossShardCommit.cfg specs/tla/CrossShardCommit.tla
+java -cp .formal-tools/tla/1.7.4/tla2tools.jar tlc2.TLC \
+  -config specs/tla/configs/3shards-3transfers.cfg specs/tla/CrossShardCommit.tla
 ```
 
-#### Nota sobre sintaxis TLA+
-
-TLA+ usa un cierre de modulo propio. Ese cierre pertenece a la sintaxis formal del lenguaje y no debe confundirse con separadores decorativos de consola o documentacion.
+`scripts/run_formal_checks.sh` solo revisa la estructura de los archivos. No ejecuta TLC.

@@ -1,5 +1,7 @@
 ### Submission del Paper 1
 
+> Registro histórico. La versión vigente del manuscrito está en `manuscript/paper1/sqj/`.
+
 Punto de entrada operacional del paquete editorial. El baseline científico común está en `common/`; la estrategia editorial canónica está en `targets/` y la adaptación activa en `targets/scp/`.
 
 Scientific freeze:

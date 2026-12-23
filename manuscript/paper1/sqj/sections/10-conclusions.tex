@@ -1,0 +1,24 @@
+\section{Conclusions}
+\label{sec:conclusions}
+
+We audited a campaign of 1,272 verification tasks whose completed checks had all
+given the expected result. Behind that result were a mutant recorded against a
+property that was never checked, 20 vacuous checks and 40 that never reached the
+abort branch, two ownership defects that passed every earlier Java test, and a
+rollback that the later model rejects. Most of the campaign's conclusions survived
+the audit, but several did so for reasons that the original records did not
+contain, and some claims that a reader might have drawn did not survive.
+
+The rollback case shows that repetition is not always the remedy. Adding the Java
+restoration to the model creates no new state, so no state invariant, present or
+future, can notice it. A property over transitions can. In an exploratory probe of
+86 public configurations, 39 declared nothing that could detect a similar change,
+and most detections in configurations that rely on liveness depended on the change
+happening repeatedly.
+
+A passed check supports the claim that its property, its reached states and its
+input can express. Asking which property ran, whether the case was reached,
+whether the input could tell the difference, and whether a property of that kind
+could see the failure costs little compared with the campaign itself. In this
+case it changed what the campaign could be cited for. Whether the four questions
+help in other projects, applied by other people, remains to be tested.

@@ -1,12 +1,8 @@
 ### Hoja de ruta del Paper 1
 
-#### Estado operacional al cierre de 8G-F6
+#### Estado
 
-El manuscrito científico permanece congelado en `06bea7de70971d5b22d705a2df19137122758c08`. 8G-F1 a 8G-F6 están cerrados. La integridad de la evidencia preservada fue comprobada sin repetir la campaña experimental ni generar nuevos resultados.
-
-El camino crítico continúa con el cierre editorial SCP. 8G-F7 y 8G-F8 quedan diferidos como tareas no bloqueantes del artifact público.
-
-Estado de envío: `NOT_READY_TO_CLICK_SUBMIT`.
+La ruta SCP terminó con el rechazo del 11 de noviembre de 2026. Las secciones 8G de este documento son históricas. El estado vigente está en `README.md`.
 
 #### Principio de integración
 

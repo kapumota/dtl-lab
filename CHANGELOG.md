@@ -4,6 +4,28 @@ Todos los cambios importantes de este proyecto se documentan en este archivo.
 
 El proyecto sigue una evolución por fases y usa tags versionados para preservar hitos técnicos. El formato está inspirado en Keep a Changelog y el versionado sigue una lógica compatible con Semantic Versioning.
 
+#### [Unreleased] - Auditoría de diciembre de 2026
+
+* Restaura el ledger cuando un `Error` de la JVM interrumpe el commit.
+* Valida firma y saldo en la mempool, admite CPFP y retira descendientes en RBF y eviction.
+* Actualiza la mempool según la cadena principal en bloques laterales y reorganizaciones.
+* Ajusta el simulador de selfish mining al modelo de Eyal y Sirer. Cambian sus cifras de salida.
+* Exige una violación nombrada para contar un mutante TLC como detectado.
+* Agrega la matriz mutante por propiedad, la extensión de rollback de V2.2 y los perfiles large con simetría.
+* Integra las pruebas G1 y G2 en `scripts/run_tests.sh` y agrega trece regresiones.
+* Fija UTF-8 en la compilación y tolera la falta de Maven Central fuera de CI.
+* Actualiza README, documentación técnica y manuscrito para Software Quality Journal.
+* Reestructura el manuscrito en torno a una tesis y tres contribuciones, y reúne los límites en una sección.
+* Agrega una sonda exploratoria sobre 86 configuraciones TLA+ públicas, separada de la campaña congelada.
+* Agrega `build_replication_package.sh`, que construye un paquete con solo el Paper 1.
+* Agrega el instrumento y el protocolo del estudio confirmatorio en `scripts/research/paper1/confirmatory`.
+* Fija el corpus y la selección del estudio confirmatorio, y agrega búsqueda parcial y límite global de tiempo.
+* Corrige el contenedor del Paper 1, que no copiaba el repositorio ni instalaba TLC y Alloy, y la validación aislada sin `.git`.
+* Agrega `postfreeze/install_tools.sh`, que comprueba TLC y Alloy por SHA-256, y un resumen de corridas completas con simetría.
+* Admite y registra los dos JAR de Alloy 6.2.0, el de Maven Central de la campaña y el de GitHub de las comprobaciones posteriores.
+* Agrega la compilación del manuscrito con la plantilla de Springer Nature y quita dos notas internas de la bibliografía.
+* Exige la propiedad exacta al clasificar la compensación y una aserción de la prueba en los mutantes de timeout.
+
 #### [Unreleased] - Fase 8: evaluación experimental Q3
 
 #### Fase 8E

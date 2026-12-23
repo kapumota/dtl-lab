@@ -1,0 +1,164 @@
+spec,module,config,invariants,properties,kinds,status,base_distinct,mutant_distinct,reset_preexists,detected,violated,n_init
+Bakery-Boulangerie,MCBakery,MCBakery.cfg,3,,,too_many_init,655200,,,,,
+CarTalkPuzzle,MC,MC.cfg,0,,,unsupported_spec,,,,,,
+CarTalkPuzzle,MC,MC.cfg,0,,,unsupported_spec,,,,,,
+Chameneos,Chameneos,Chameneos.cfg,2,,,ok,34534,34534,no,no,,81
+CigaretteSmokers,CigaretteSmokers,CigaretteSmokers.cfg,2,,,ok,6,6,yes,no,,3
+CoffeeCan,CoffeeCan,CoffeeCan1000Beans.cfg,1,EventuallyTerminates MonotonicDecrease LoopInvariant TerminationHypothesis,liveness action action liveness,too_many_init,501500,,,,,
+CoffeeCan,CoffeeCan,CoffeeCan100Beans.cfg,1,EventuallyTerminates MonotonicDecrease LoopInvariant TerminationHypothesis,liveness action action liveness,too_many_init,5150,,,,,
+DiningPhilosophers,DiningPhilosophers,DiningPhilosophers.cfg,2,NoLivelock NoStarvation,liveness liveness,ok,58,58,yes,yes,Temporal properties NoLivelock and NoStarvation were violated.,1
+DiningPhilosophers,DiningPhilosophersPCal,DiningPhilosophersPCal.cfg,2,NobodyStarves,liveness,ok,67,67,no,yes,Temporal property NobodyStarves was violated.,1
+DiningPhilosophers,DiningPhilosophers_anim,DiningPhilosophers_anim.cfg,0,,,ok,58,58,yes,no,,1
+Disruptor,MCDisruptor_MPMC,MCDisruptor_MPMC.cfg,2,,,ok,112929,112929,no,no,,1
+Disruptor,MCDisruptor_MPMC,MCDisruptor_MPMC_liveliness.cfg,2,Liveliness,liveness,ok,14365,4203,no,yes,Temporal property Liveliness was violated.,1
+Disruptor,MCDisruptor_SPMC,MCDisruptor_SPMC.cfg,2,Liveliness,liveness,ok,8496,4051,no,yes,Temporal property Liveliness was violated.,1
+FiniteMonotonic,MCCRDT,MCCRDT.cfg,2,Convergence,liveness,base_rc10,,,,,,
+FiniteMonotonic,MCReplicatedLog,MCReplicatedLog.cfg,2,Convergence,liveness,base_rc10,,,,,,
+FlashProtocol,MCFlashWithMutex,MCFlashWithMutex.cfg,9,,,ok,2024,2024,yes,no,,1
+FlashProtocol,MCFlashWithMutexLive,MCFlashWithMutexLive.cfg,0,ReqProgress DirProgress UniProgress InvProgress RpProgress WbProgress ShWbProgress NakcProgress,liveness liveness liveness liveness liveness liveness liveness liveness,ok,8096,8096,yes,no,,4
+GameOfLife,GameOfLife,GameOfLife.cfg,1,,,too_many_init,65536,,,,,
+GermanProtocol,MCGermanCMPWithMutex,MCGermanCMPWithMutex.cfg,3,,,ok,1107,1107,yes,no,,1
+GermanProtocol,MCGermanControl,MCGermanControl.cfg,2,Refinement,refinement,ok,735,6,no,yes,"Action property line 157, col 17 to line 157, col 29 of module GermanCMPWithMutex is violated.",1
+GermanProtocol,MCGermanData,MCGermanData.cfg,7,Refinement,refinement,ok,852,6,no,yes,"Action property line 118, col 17 to line 118, col 29 of module GermanControl is violated.",1
+LearnProofs,MCFindHighest,MCFindHighest.cfg,4,,,ok,742,742,no,no,,156
+LeastCircularSubstring,MCLeastCircularSubstring,MCLeastCircularSubstringSmall.cfg,2,,,ok,8554,8554,no,no,,127
+LoopInvariance,MCBinarySearch,MCBinarySearch.cfg,3,Termination,liveness,too_many_init,27953,,,,,
+LoopInvariance,MCQuicksort,MCQuicksort.cfg,3,Termination,liveness,base_rc150,,,,,,
+Majority,MCMajority,MCMajority.cfg,3,,,unsupported_spec,,,,,,
+MisraReachability,MCReachabilityTest,MCReachabilityTestAllGraphs.cfg,0,,,unsupported_spec,,,,,,
+MisraReachability,MCReachabilityTest,MCReachabilityTestRandomGraphs.cfg,0,,,unsupported_spec,,,,,,
+Moving_Cat_Puzzle,Cat,CatEvenBoxes.cfg,1,Victory,liveness,ok,48,48,no,yes,Temporal property Victory was violated.,48
+Moving_Cat_Puzzle,Cat,CatOddBoxes.cfg,1,Victory,liveness,ok,30,30,no,yes,Temporal property Victory was violated.,30
+MultiCarElevator,Elevator,ElevatorLivenessMedium.cfg,2,TemporalInvariant,liveness,ok,4122,129,yes,yes,Temporal property TemporalInvariant was violated.,64
+MultiCarElevator,Elevator,ElevatorSafetySmall.cfg,2,,,ok,4122,4122,yes,no,,64
+MultiPaxos-SMR,MultiPaxos_MC,MultiPaxos_MC_small.cfg,2,,,ok,343796,343796,no,no,,1
+NanoBlockchain,MCNano,MCNanoMedium.cfg,2,,,ok,530587,530587,no,no,,1
+NanoBlockchain,MCNano,MCNanoSmall.cfg,2,,,ok,3003,3003,no,no,,1
+Paxos,MCConsensus,MCConsensus.cfg,1,,,base_rc150,,,,,,
+Paxos,MCPaxos,MCPaxos.cfg,4,VotingSpecBar,refinement,base_rc150,,,,,,
+Paxos,MCVoting,MCVoting.cfg,1,ConsensusSpecBar,refinement,base_rc150,,,,,,
+PaxosHowToWinATuringAward,MCConsensus,MCConsensus.cfg,1,,,base_rc150,,,,,,
+PaxosHowToWinATuringAward,MCPaxos,MCPaxosTiny.cfg,1,prop_1560336937635612000,refinement,base_rc150,,,,,,
+PaxosHowToWinATuringAward,MCVoting,MCVoting.cfg,1,prop_156180051387248000,refinement,base_rc150,,,,,,
+Prisoners,Prisoners,Prisoners.cfg,2,Safety Liveness,state liveness,ok,214,214,no,yes,Temporal property Liveness was violated.,4
+Prisoners_Single_Switch,Prisoner,Prisoner.cfg,2,Terminating,liveness,ok,16,16,no,yes,Temporal property Terminating was violated.,1
+Prisoners_Single_Switch,Prisoner,PrisonerLightUnknown.cfg,2,Terminating,liveness,ok,62,62,no,yes,Temporal property Terminating was violated.,2
+Prisoners_Single_Switch,Prisoner,PrisonerSolo.cfg,2,Terminating,liveness,ok,2,2,no,no,,1
+Prisoners_Single_Switch,Prisoner,PrisonerSoloLightUnknown.cfg,2,Terminating,liveness,ok,4,4,no,no,,2
+ReadersWriters,MC,MC.cfg,2,Liveness,liveness,ok,21527,8216,yes,yes,Temporal property Liveness was violated.,1
+SDP_Verification,MC,MC.cfg,2,SPA_AvailableProperty SPA_AntiDosProperty UserAccessAvailProperty SvrHidenProperty FwRuleConsistentProperty FwCorrectProperty,liveness liveness liveness liveness liveness liveness,ok,2881,1548,no,yes,"Temporal properties SPA_AvailableProperty, UserAccessAvailProperty, FwRuleConsistentProperty, and FwCorrectProperty were violated.",1
+SimplifiedFastPaxos,FastPaxos,FastPaxos.cfg,2,PaxosConsistency,action,ok,25617,114,no,yes,Action property PaxosConsistency is violated.,1
+SimplifiedFastPaxos,Paxos,Paxos.cfg,2,PaxosConsistency,action,ok,1207,211,no,yes,Action property PaxosConsistency is violated.,1
+SingleLaneBridge,MC,MC.cfg,1,CarsInBridgeExitBridge CarsEnterBridge,liveness liveness,ok,3605,1486,yes,yes,Temporal property CarsEnterBridge was violated.,1
+SlushProtocol,Slush,SlushSmall.cfg,1,,,ok,274678,274678,no,no,,1
+SpanningTree,SpanTree,SpanTree.cfg,1,Liveness Safety,liveness state,ok,1236,1236,no,yes,Temporal property Liveness was violated.,1
+SpanningTree,SpanTreeRandom,SpanTreeRandom.cfg,1,Liveness Safety,liveness state,ok,4751,14602,no,yes,Temporal property Liveness was violated.,1
+SpanningTree,SpanTreeTest,SpanTreeTest4Nodes.cfg,1,Liveness Safety,liveness state,ok,3984,2022,no,yes,Temporal property Liveness was violated.,64
+SpecificationRefinement,abstract,abstract.cfg,0,,,ok,4,4,no,no,,1
+SpecificationRefinement,good,good.cfg,0,Refinement RefinesBad,refinement refinement,ok,9,4,no,yes,"Action property line 37, col 17 to line 37, col 29 of module bad is violated.",1
+SpecifyingSystems,MCInnerSequential,MCInnerSequential.cfg,1,AlwaysResponds,liveness,ok,3528,3528,yes,no,,8
+SpecifyingSystems,AsynchInterface,AsynchInterface.cfg,1,,,ok,12,12,yes,no,,6
+SpecifyingSystems,Channel,Channel.cfg,1,,,ok,12,12,yes,no,,6
+SpecifyingSystems,PrintValues,PrintValues.cfg,0,,,unsupported_spec,,,,,,
+SpecifyingSystems,MCInternalMemory,MCInternalMemory.cfg,1,,,ok,4408,4408,yes,no,,8
+SpecifyingSystems,MCWriteThroughCache,MCWriteThroughCache.cfg,3,LM_Inner_ISpec,action,ok,5196,8,yes,yes,"Action property line 88, col 25 to line 88, col 71 of module MCWriteThroughCache is violated.",2
+SpecifyingSystems,MCInnerFIFO,MCInnerFIFO.cfg,1,,,ok,3864,3864,yes,no,,36
+SpecifyingSystems,HourClock,HourClock.cfg,1,,,ok,12,12,no,no,,12
+SpecifyingSystems,HourClock2,HourClock2.cfg,0,HC2,action,ok,12,12,no,yes,"Action property line 16, col 19 to line 16, col 31 of module HourClock2 is violated.",12
+SpecifyingSystems,LiveHourClock,LiveHourClock.cfg,0,AlwaysTick AllTimes TypeInvariance,liveness liveness state,ok,12,12,no,yes,Temporal property AllTimes was violated.,12
+SpecifyingSystems,MCLiveInternalMemory,MCLiveInternalMemory.cfg,0,LivenessProperty Liveness,liveness liveness,ok,4408,4408,yes,no,,8
+SpecifyingSystems,MCLiveWriteThroughCache,MCLiveWriteThroughCache.cfg,0,LM_Inner_LISpec LM_Inner_Liveness,other liveness,ok,5196,8,yes,yes,"Action property line 106, col 25 to line 106, col 71 of module MCLiveWriteThroughCache is violated.",2
+SpecifyingSystems,SimpleMath,SimpleMath.cfg,0,,,unsupported_spec,,,,,,
+SpecifyingSystems,ABCorrectness,ABCorrectness.cfg,1,,,ok,20,20,yes,no,,8
+SpecifyingSystems,MCAlternatingBit,MCAlternatingBit.cfg,1,ABCSpec SentLeadsToRcvd,unresolved liveness,ok,240,11,yes,yes,"Action property line 39, col 23 to line 39, col 39 of module ABCorrectness is violated.",8
+StaleViewShrink,StaleShrink,StaleShrink.cfg,3,,,ok,16848,16848,no,no,,1
+StaleViewShrink,StaleShrink,StaleShrinkV6Wait2x.cfg,3,,,ok,43348,43348,no,no,,1
+Stones,Stones,Stones.cfg,0,,,unsupported_spec,,,,,,
+TLC,TestGraphs,TestGraphs.cfg,0,Termination Live Refinement,unresolved unresolved unresolved,unsupported_spec,,,,,,
+TeachingConcurrency,Simple,Simple.cfg,3,,,ok,723,723,no,no,,1
+TeachingConcurrency,SimpleRegular,SimpleRegular.cfg,3,,,ok,277726,277726,no,no,,1
+TransitiveClosure,TransitiveClosure,TransitiveClosure.cfg,0,,,unsupported_spec,,,,,,
+TwoPhase,MCTwoPhase,MCTwoPhase.cfg,1,,,unsupported_spec,,,,,,
+YoYo,MCYoYoNoPruning,MCYoYoNoPruning.cfg,2,NoNewSource Liveness,unresolved unresolved,unsupported_spec,,,,,,
+YoYo,MCYoYoPruning,MCYoYoPruning.cfg,3,Liveness,unresolved,unsupported_spec,,,,,,
+YoYo,YoYoAllGraphs,YoYoAllGraphs.cfg,3,Liveness,liveness,too_many_init,26731,,,,,
+acp,ACP_NB_TLC,ACP_NB_TLC.cfg,0,AC1 AC2 AC3_1 AC4_alt AC3_2 AC5,state state state action liveness liveness,ok,4284,95,no,yes,Action property AC4_alt is violated.,4
+acp,ACP_SB_TLC,ACP_SB_TLC.cfg,0,,,ok,54944,54944,no,no,,8
+allocator,AllocatorImplementation,AllocatorImplementation.cfg,3,SchedAllocator,other,ok,17701,68,yes,yes,"Action property line 124, col 22 to line 124, col 34 of module SchedulingAllocator is violated.",1
+allocator,AllocatorRefinement,AllocatorRefinement.cfg,0,SimpleAllocator,other,ok,1690,17,yes,yes,"Action property line 72, col 14 to line 72, col 26 of module SimpleAllocator is violated.",1
+allocator,SchedulingAllocator,SchedulingAllocator.cfg,3,ClientsWillReturn InfOftenSatisfied ClientsWillObtain,liveness liveness liveness,ok,1690,442,yes,yes,Temporal property ClientsWillObtain was violated.,1
+allocator,SimpleAllocator,SimpleAllocator.cfg,2,ClientsWillReturn ClientsWillObtain InfOftenSatisfied,liveness liveness liveness,ok,400,400,yes,yes,Temporal property ClientsWillObtain was violated.,1
+barriers,Barrier,Barrier.cfg,1,BarrierProperty,action,ok,64,12,yes,yes,"Action property line 38, col 6 to line 38, col 80 of module Barrier is violated.",1
+barriers,Barriers,Barriers.cfg,4,BSpec,refinement,base_rc150,,,,,,
+bcastByz,bcastByz,bcastByz.cfg,2,CorrLtl RelayLtl UnforgLtl,liveness liveness state,base_rc150,,,,,,
+bcastByz,bcastByz,bcastByzNoBcast.cfg,3,CorrLtl RelayLtl,liveness liveness,base_rc150,,,,,,
+braf,BufferedRandomAccessFile,BufferedRandomAccessFile.cfg,5,Inv2CanAlwaysBeRestored Safety FlushBufferCorrect SeekCorrect SeekEstablishesInv2 Write1Correct Read1Correct WriteAtMostCorrect ReadCorrect,state refinement action action action action action action action,base_rc150,,,,,,
+btree,MCbtree,MCbtree.cfg,6,,,ok,374727,374727,no,no,,1
+btree,kvstore,kvstore.cfg,1,,,ok,2641,2641,no,no,,1
+byihive,VoucherCancel,VoucherCancel.cfg,2,,,ok,4199,4199,no,no,,1
+byihive,VoucherIssue,VoucherIssue.cfg,2,VSpec,unresolved,ok,4199,4199,no,yes,"Action property line 90, col 19 to line 90, col 48 of module VoucherLifeCycle is violated.",1
+byihive,VoucherLifeCycle,VoucherLifeCycle.cfg,2,,,ok,64,64,no,no,,1
+byihive,VoucherRedeem,VoucherRedeem.cfg,2,,,ok,4199,4199,no,no,,1
+byihive,VoucherTransfer,VoucherTransfer.cfg,2,,,ok,4197,4197,no,no,,1
+byzpaxos,Consensus,Consensus.cfg,2,Success,liveness,base_rc150,,,,,,
+byzpaxos,VoteProof,VoteProof.cfg,5,Refines,refinement,base_rc150,,,,,,
+chang_roberts,MCChangRoberts,MCChangRoberts.cfg,2,Liveness,unresolved,unsupported_spec,,,,,,
+dag-consensus,BlockDagTest,BlockDagTest.cfg,0,,,unsupported_spec,,,,,,
+dag-consensus,TLCSailfish1,TLCSailfish1.cfg,3,,,ok,109604,109604,no,no,,1
+echo,MCEcho,MCEcho.cfg,2,,,ok,75,75,no,no,,1
+ewd426,TokenRing,TokenRing.cfg,1,Stab,liveness,too_many_init,46656,,,,,
+ewd840,EWD840,EWD840.cfg,3,Liveness TDSpec,liveness refinement,ok,302,193,yes,yes,"Action property line 54, col 17 to line 54, col 29 of module SyncTerminationDetection is violated.",192
+ewd840,SyncTerminationDetection,SyncTerminationDetection.cfg,2,Quiescence Liveness,state liveness,ok,129,129,no,yes,Temporal properties Quiescence and Liveness were violated.,129
+ewd998,AsyncTerminationDetection,AsyncTerminationDetection.cfg,2,Quiescence Live,state liveness,ok,4097,4097,yes,yes,Temporal properties Quiescence and Live were violated.,17
+ewd998,EWD998ChanID,EWD998ChanID.cfg,2,EWD998ChanSpec EWD998Live,refinement other,ok,14,3,no,yes,"Action property line 138, col 17 to line 138, col 29 of module EWD998Chan is violated.",1
+ewd998,EWD998ChanTrace,EWD998ChanTrace.cfg,0,,,base_rc10,,,,,,
+glowingRaccoon,clean,clean.cfg,3,preservationProperty,action,ok,63,63,no,no,,1
+glowingRaccoon,product,product.cfg,2,stagesSpec primerDepleted,refinement other,ok,305,3,no,yes,"Action property line 82, col 12 to line 82, col 24 of module stages is violated.",1
+glowingRaccoon,stages,stages.cfg,1,cleanSpec primerDepleted,refinement other,ok,83,3,no,yes,"Action property line 82, col 12 to line 82, col 24 of module clean is violated.",1
+lamport_mutex,MCLamportMutex,MCLamportMutex.cfg,3,,,ok,724274,724274,no,no,,1
+locks_auxiliary_vars,Lock,Lock.cfg,2,,,ok,12,12,yes,no,,1
+locks_auxiliary_vars,LockHS,LockHS.cfg,3,Spec PSpec,action refinement,base_rc150,,,,,,
+locks_auxiliary_vars,Peterson,Peterson.cfg,2,LSpec,refinement,ok,42,5,yes,yes,"Action property line 67, col 17 to line 67, col 29 of module Lock is violated.",1
+nbacc_ray97,nbacc_ray97,nbacc_ray97.cfg,1,,,ok,3016,3016,no,no,,16
+nbacg_guer01,nbacg_guer01,nbacg_guer01.cfg,1,AgrrLtl AbortValidityLtl CommitValidityLtl TerminationLtl,state state state liveness,ok,24922,1350,no,yes,Temporal property CommitValidityLtl was violated.,64
+sums_even,MC_sums_even,MC_sums_even.cfg,0,,,unsupported_spec,,,,,,
+tcp,MCtcp,MCtcp.cfg,2,Prop,liveness,ok,1182,1182,yes,yes,Temporal property Prop was violated.,2
+transaction_commit,2PCwithBTM,2PCwithBTM.cfg,2,,,ok,1245,1245,no,no,,1
+transaction_commit,TCommit,TCommit.cfg,2,,,ok,34,34,no,no,,1
+transaction_commit,TwoPhase,TwoPhase.cfg,1,,,ok,288,288,no,no,,1
+Bakery-Boulangerie,MCBoulanger,MCBoulanger.cfg,3,,,too_slow,,,,,,
+CheckpointCoordination,MCCheckpointCoordination,MCCheckpointCoordination.cfg,2,,,too_slow,,,,,,
+CoffeeCan,CoffeeCan,CoffeeCan3000Beans.cfg,1,EventuallyTerminates MonotonicDecrease LoopInvariant TerminationHypothesis,liveness action action liveness,too_slow,,,,,,
+Huang,Huang,Huang.cfg,1,Safe Live,state liveness,too_slow,,,,,,
+KeyValueStore,MCKVS,MCKVSSafetyLarge.cfg,2,,,too_slow,,,,,,
+KeyValueStore,MCKVS,MCKVSSafetyMedium.cfg,2,,,too_slow,,,,,,
+KeyValueStore,MCKVS,MCKVSSafetySmall.cfg,2,,,too_slow,,,,,,
+KeyValueStore,MCKVsnap,MCKVsnap.cfg,2,Termination,liveness,too_slow,,,,,,
+LeastCircularSubstring,MCLeastCircularSubstring,MCLeastCircularSubstringMedium.cfg,2,,,too_slow,,,,,,
+MisraReachability,MCParReach,MCParReach.cfg,1,Refines,refinement,too_slow,,,,,,
+MisraReachability,MCReachable,MCReachable.cfg,5,Termination,liveness,too_slow,,,,,,
+MultiCarElevator,Elevator,ElevatorLivenessLarge.cfg,2,TemporalInvariant,liveness,too_slow,,,,,,
+MultiCarElevator,Elevator,ElevatorSafetyLarge.cfg,2,,,too_slow,,,,,,
+MultiCarElevator,Elevator,ElevatorSafetyMedium.cfg,2,,,too_slow,,,,,,
+MultiPaxos-SMR,MultiPaxos_MC,MultiPaxos_MC.cfg,2,,,too_slow,,,,,,
+NanoBlockchain,MCNano,MCNanoLarge.cfg,2,,,too_slow,,,,,,
+PaxosHowToWinATuringAward,MCPaxos,MCPaxosSmall.cfg,1,prop_1560336937635612000,refinement,too_slow,,,,,,
+SlushProtocol,Slush,SlushLarge.cfg,1,,,too_slow,,,,,,
+SlushProtocol,Slush,SlushMedium.cfg,1,,,too_slow,,,,,,
+SpecifyingSystems,MCInnerSerial,MCInnerSerial.cfg,1,AlwaysResponds,liveness,too_slow,,,,,,
+TLC,TestMCReachability,TestMCReachability.cfg,0,Termination Live,unresolved unresolved,too_slow,,,,,,
+aba-asyn-byz,aba_asyn_byz,aba_asyn_byz.cfg,1,Unforg_Ltl Corr_Ltl Agreement_Ltl,state liveness liveness,too_slow,,,,,,
+bcastFolklore,bcastFolklore,bcastFolklore.cfg,1,UnforgLtl CorrLtl RelayLtl ReliableChan,state liveness liveness liveness,too_slow,,,,,,
+bosco,bosco,bosco.cfg,5,,,too_slow,,,,,,
+byzpaxos,PConProof,PConProof.cfg,5,,,too_slow,,,,,,
+cf1s-folklore,cf1s_folklore,cf1s_folklore.cfg,1,OneStep0_Ltl OneStep1_Ltl,state liveness,too_slow,,,,,,
+dag-consensus,TLCSailfish2,TLCSailfish2.cfg,3,,,too_slow,,,,,,
+detector_chan96,EnvironmentController,EnvironmentController.cfg,1,StrongCompleteness EventuallyStrongAccuracy,liveness liveness,too_slow,,,,,,
+dijkstra-mutex,MC,MC.cfg,1,prop_1293897152974431000,other,too_slow,,,,,,
+dijkstra-mutex,MC,MC.cfg,1,,,too_slow,,,,,,
+ewd687a,MCEWD687a,MCEWD687a.cfg,4,DT2,liveness,too_slow,,,,,,
+ewd998,EWD998,EWD998.cfg,3,Liveness TDSpec,liveness refinement,too_slow,,,,,,
+ewd998,EWD998,EWD998Small.cfg,3,,,too_slow,,,,,,
+ewd998,EWD998Chan,EWD998Chan.cfg,1,EWD998Spec,refinement,too_slow,,,,,,
+ewd998,EWD998PCal,EWD998PCal.cfg,0,EWD998Spec,action,too_slow,,,,,,
+transaction_commit,PaxosCommit,PaxosCommit.cfg,1,,,too_slow,,,,,,
